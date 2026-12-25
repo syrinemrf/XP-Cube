@@ -226,19 +226,19 @@ table Indicators
 		lineageTag: 0792f59a-017d-5c45-aeac-5afd0d342c56
 
 	/// Mean cost per profile, v7 minus v9.
-	measure 'Cost difference' = SUM(AbTest[CostDifference])
+	measure 'Cost difference' = IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CostDifference]))
 		formatString: +0.000;-0.000;0.000
 		displayFolder: 5. MLOps
 		lineageTag: c827997f-466b-5ea2-961a-0c1c2f42bd63
 
 	/// Lower bound of the 95% interval.
-	measure 'CI low' = SUM(AbTest[CiLow])
+	measure 'CI low' = IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CiLow]))
 		formatString: +0.000;-0.000;0.000
 		displayFolder: 5. MLOps
 		lineageTag: 272f6acc-2c0a-5c5e-a88d-7f6a433ebd22
 
 	/// Upper bound of the 95% interval.
-	measure 'CI high' = SUM(AbTest[CiHigh])
+	measure 'CI high' = IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CiHigh]))
 		formatString: +0.000;-0.000;0.000
 		displayFolder: 5. MLOps
 		lineageTag: 65fe00d3-9f55-5c27-8c71-e791e07c45b9

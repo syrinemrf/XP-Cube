@@ -193,9 +193,9 @@ MESURES = [
     ("5. MLOps", "Business cost (v7)", 'CALCULATE(MAX(ModelMetrics[Value]), ModelMetrics[Metric] = "Business cost", ModelMetrics[Model] = "v7 (previous)")', "0",
      "Same cost for the previous model."),
     ("5. MLOps", "Metric value", "SUM(ModelMetrics[Value])", "0", "Value of the selected metric."),
-    ("5. MLOps", "Cost difference", "SUM(AbTest[CostDifference])", "+0.000;-0.000;0.000", "Mean cost per profile, v7 minus v9."),
-    ("5. MLOps", "CI low", "SUM(AbTest[CiLow])", "+0.000;-0.000;0.000", "Lower bound of the 95% interval."),
-    ("5. MLOps", "CI high", "SUM(AbTest[CiHigh])", "+0.000;-0.000;0.000", "Upper bound of the 95% interval."),
+    ("5. MLOps", "Cost difference", "IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CostDifference]))", "+0.000;-0.000;0.000", "Mean cost per profile, v7 minus v9."),
+    ("5. MLOps", "CI low", "IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CiLow]))", "+0.000;-0.000;0.000", "Lower bound of the 95% interval."),
+    ("5. MLOps", "CI high", "IF(HASONEVALUE(AbTest[Design]), SUM(AbTest[CiHigh]))", "+0.000;-0.000;0.000", "Upper bound of the 95% interval."),
     ("5. MLOps", "Mean cost per profile", "SUM(AbArms[MeanCost])", "0.000", "Mean business cost per profile in each arm."),
     ("5. MLOps", "PSI", "SUM(Drift[PSI])", "0.000", "Population stability index of the feature (alert above 0.25)."),
     ("5. MLOps", "SHAP importance", "SUM(Shap[Importance])", "0.00", "Mean absolute SHAP value (log-odds)."),
@@ -264,7 +264,7 @@ class P(Page):
         for i, (cle, lib) in enumerate(NAV):
             actif = cle == self.nom
             x = 16 + i * 251
-            self.ajouter("nav_" + cle, x, 72, 244, 32, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
+            self.ajouter("nav_" + cle, x, 71, 244, 30, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
                 {"textRuns": [{"value": lib, "textStyle": {"fontSize": "10pt", "fontWeight": "bold", "color": "#FFFFFF" if actif else NAVY}}],
                  "horizontalTextAlignment": "center"}]}}]}},
                 vco={"background": [{"properties": {"show": lit(True), "color": couleur(TEAL if actif else "#FFFFFF"), "transparency": lit(0)}}],
@@ -274,7 +274,7 @@ class P(Page):
             if cle != self.nom:
                 vco = dict(SANS)
                 vco["visualLink"] = [{"properties": {"show": lit(True), "type": lit("PageNavigation"), "navigationSection": lit(ident("page", cle))}}]
-                self.ajouter("go_" + cle, 16 + i * 251, 72, 244, 32, {"visualType": "actionButton", "objects": {
+                self.ajouter("go_" + cle, 16 + i * 251, 71, 244, 30, {"visualType": "actionButton", "objects": {
                     "icon": [{"properties": {"show": lit(False)}}], "outline": [{"properties": {"show": lit(False)}}],
                     "fill": [{"properties": {"show": lit(False)}}], "text": [{"properties": {"show": lit(False)}}]}}, vco=vco)
 
@@ -298,8 +298,8 @@ class P(Page):
     def kpi(self, cle, mesure, titre, x, y, w=236, h=92, col=NAVY, taille=26, **kw):
         return self.carte(cle, mesure, titre, x, y, w, h, taille=taille, couleur_v=col, **kw)
 
-    def etat(self, y=110):
-        self.carte("etat", "[Status line]", None, 16, y, 1248, 30, taille=10, couleur_v="#FFFFFF", couleur_fond_mesure="[Colour status line]", retour=True)
+    def etat(self, y=105):
+        self.carte("etat", "[Status line]", None, 16, y, 1248, 36, taille=10, couleur_v="#FFFFFF", couleur_fond_mesure="[Colour status line]", retour=True)
 
     def note(self, cle, x, y, w, h, titre, lignes):
         self.ajouter(cle, x, y, w, h, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
@@ -309,10 +309,10 @@ class P(Page):
                etiquettes=True):
         obj = axes()
         if type_v == "clusteredBarChart":
-            obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = lit(45)
+            obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = lit(50)
         montrer = (len(valeurs) > 1 or bool(serie)) if legende is None else legende
         obj["legend"] = [{"properties": {"show": lit(montrer), "position": lit("Top"), "fontSize": lit(9), "labelColor": couleur(GRIS_DOUX)}}]
-        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(9), "color": couleur("#3A4658"), "labelDisplayUnits": lit(1)}}]
+        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(9), "color": couleur("#3A4658"), "labelDisplayUnits": lit(1), "labelPosition": lit("OutsideEnd")}}]
         if points:
             obj["dataPoint"] = points
         return self.graphique(cle, type_v, x, y, w, h, titre, categorie, valeurs, serie=serie, tri=tri, sous_titre=sous_titre, objets=obj, noms=noms)
@@ -477,10 +477,10 @@ def page_cube():
         "Choose a recalibration policy and a test fold.",
         "A policy repairs the cube when its dispersion comes close to 1 and no job role stays red (|z| > 1.96).",
         "Folds are audited one at a time: pooled folds would hide the errors."])
-    p.barres("phi", "clusteredBarChart", 548, 198, 350, 510, "Dispersion by policy", "Policies.Policy", ["[Dispersion by policy]"],
+    p.barres("phi", "clusteredBarChart", 548, 198, 326, 510, "Dispersion by policy", "Policies.Policy", ["[Dispersion by policy]"],
              sous_titre="Mean of z² over job roles (1 = calibrated)", noms=noms,
              points=couleurs_series(("[Dispersion by policy]", VIOLET)), legende=False)
-    p.barres("z_role", "clusteredBarChart", 910, 198, 354, 510, "z by job role, selected policy", "Employees.JobRole", ["[z]"],
+    p.barres("z_role", "clusteredBarChart", 886, 198, 378, 510, "z by job role, selected policy", "Employees.JobRole", ["[z]"],
              tri=("[z]", "Descending"), sous_titre="Red: outside ±1.96 · green: within · grey: too small",
              noms=noms, points=couleur_par_mesure("[Colour status]"), legende=False)
     mobile(p, [[("s_pol", 74)], [("s_fold", 74, "Test fold")], [("k0", 66, "N", 20), ("k1", 66, "O · observed", 20)],
