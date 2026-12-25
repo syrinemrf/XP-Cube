@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "1ae14371ff8496181683",
   "position": {
-    "x": 1040,
-    "y": 20,
+    "x": 224,
+    "y": 35,
     "z": 5000,
-    "height": 26,
-    "width": 224,
+    "height": 28,
+    "width": 800,
     "tabOrder": 5000
   },
   "visual": {
@@ -19,11 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "MLOps  ×  XP-Cube",
+                    "value": "Do the summed probabilities of the API add up? Observed against expected in every cell",
                     "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#A9DDD3",
-                      "fontWeight": "bold"
+                      "fontSize": "10pt",
+                      "color": "#C9D6EA"
                     }
                   }
                 ]

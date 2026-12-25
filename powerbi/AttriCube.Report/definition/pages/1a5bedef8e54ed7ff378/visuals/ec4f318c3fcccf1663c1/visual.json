@@ -4,10 +4,10 @@
   "position": {
     "x": 940,
     "y": 224,
-    "z": 14000,
+    "z": 15000,
     "height": 250,
     "width": 324,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -199,7 +199,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -208,7 +208,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6470'"
+                      "Value": "'#3A4658'"
                     }
                   }
                 }

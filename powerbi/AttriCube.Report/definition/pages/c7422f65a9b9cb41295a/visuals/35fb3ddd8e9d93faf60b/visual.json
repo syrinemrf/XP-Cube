@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "2c0d497b21e1e1386903",
+  "name": "35fb3ddd8e9d93faf60b",
   "position": {
-    "x": 224,
-    "y": 6,
-    "z": 3000,
-    "height": 32,
-    "width": 700,
-    "tabOrder": 3000
+    "x": 1040,
+    "y": 15,
+    "z": 6000,
+    "height": 34,
+    "width": 224,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Overview",
+                    "value": "MLOps  ×  XP-Cube",
                     "textStyle": {
-                      "fontSize": "17pt",
-                      "color": "#FFFFFF",
+                      "fontSize": "11pt",
+                      "color": "#A9DDD3",
                       "fontWeight": "bold"
                     }
                   }

@@ -3,10 +3,10 @@
   "name": "95d99767672be0abbb40",
   "position": {
     "x": 224,
-    "y": 35,
+    "y": 0,
     "z": 4000,
-    "height": 22,
-    "width": 800,
+    "height": 40,
+    "width": 780,
     "tabOrder": 4000
   },
   "visual": {
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Do the summed probabilities of the API add up? Observed against expected in every cell",
+                    "value": "The served model inside the cube",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#C9D6EA"
+                      "fontSize": "17pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

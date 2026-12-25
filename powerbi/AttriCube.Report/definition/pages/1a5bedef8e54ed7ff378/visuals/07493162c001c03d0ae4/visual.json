@@ -4,10 +4,10 @@
   "position": {
     "x": 428,
     "y": 224,
-    "z": 13000,
+    "z": 14000,
     "height": 484,
     "width": 500,
-    "tabOrder": 13000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -160,6 +160,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
             }
           }
         }
@@ -233,7 +240,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
                 }
               }
             },
@@ -242,7 +249,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B6470'"
+                      "Value": "'#3A4658'"
                     }
                   }
                 }

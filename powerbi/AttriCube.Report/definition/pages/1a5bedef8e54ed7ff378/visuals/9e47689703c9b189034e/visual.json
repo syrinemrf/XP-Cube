@@ -4,10 +4,10 @@
   "position": {
     "x": 772,
     "y": 120,
-    "z": 10000,
+    "z": 11000,
     "height": 92,
     "width": 236,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Flagged at risk · threshold 0.5'"
+                  "Value": "'Flagged at risk (≥ 50%)'"
                 }
               }
             },

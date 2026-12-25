@@ -4,10 +4,10 @@
   "position": {
     "x": 16,
     "y": 468,
-    "z": 14000,
+    "z": 15000,
     "height": 240,
     "width": 410,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "tableEx",
@@ -276,7 +276,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Both intervals contain zero: no detectable difference between the models'"
+                  "Value": "'Both intervals contain zero: no detectable difference'"
                 }
               }
             },

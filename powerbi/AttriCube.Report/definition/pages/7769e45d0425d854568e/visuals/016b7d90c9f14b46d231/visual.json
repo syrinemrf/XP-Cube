@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "1f9e0109f3033c64b104",
+  "name": "016b7d90c9f14b46d231",
   "position": {
     "x": 224,
-    "y": 6,
-    "z": 3000,
-    "height": 32,
+    "y": 4,
+    "z": 0,
+    "height": 34,
     "width": 700,
-    "tabOrder": 3000
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,7 @@
                   {
                     "value": "Live scoring",
                     "textStyle": {
-                      "fontSize": "17pt",
+                      "fontSize": "12pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }

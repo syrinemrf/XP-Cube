@@ -255,6 +255,8 @@ def filtre_in(table, colonne, valeurs):
 class P(Page):
     def __init__(self, nom, titre, sous_titre):
         self.nom, self.id, self.titre, self.visuels = nom, ident("page", nom), titre, []
+        self.texte(titre, 224, 4, 700, 34, taille=12, gras=True, couleur_t="#FFFFFF")      # titre mobile (sous le bandeau en version bureau)
+        self.visuels[-1]["name"] = ident(nom, "m_title")
         self.forme("hdr", 0, 0, 1280, 64, NAVY)
         self.forme("hdr_line", 0, 64, 1280, 3, TEAL)
         self.ajouter("logo", 16, 8, 176, 48, {"visualType": "image", "objects": {
@@ -263,9 +265,9 @@ class P(Page):
             "imageScaling": [{"properties": {"imageScalingType": lit("Fit")}}]}},
             vco={"background": [{"properties": {"show": lit(False)}}], "border": [{"properties": {"show": lit(False)}}],
                  "dropShadow": [{"properties": {"show": lit(False)}}], "title": [{"properties": {"show": lit(False)}}]})
-        self.texte(titre, 224, 6, 700, 32, taille=17, gras=True, couleur_t="#FFFFFF")
-        self.texte(sous_titre, 224, 35, 800, 22, taille=10, couleur_t="#C9D6EA")
-        self.texte("MLOps  ×  XP-Cube", 1040, 20, 224, 26, taille=11, gras=True, couleur_t="#A9DDD3")
+        self.texte(titre, 224, 0, 780, 40, taille=17, gras=True, couleur_t="#FFFFFF")
+        self.texte(sous_titre, 224, 35, 800, 28, taille=10, couleur_t="#C9D6EA")
+        self.texte("MLOps  ×  XP-Cube", 1040, 15, 224, 34, taille=11, gras=True, couleur_t="#A9DDD3")
 
     def kpi(self, cle, mesure, titre, x, y, w=236, h=92, col=NAVY, taille=26, **kw):
         return self.carte(cle, mesure, titre, x, y, w, h, taille=taille, couleur_v=col, **kw)
@@ -280,23 +282,63 @@ class P(Page):
     def barres(self, cle, type_v, x, y, w, h, titre, categorie, valeurs, sous_titre=None, tri=None, noms=None, serie=None, points=None, legende=None,
                etiquettes=True):
         obj = axes()
+        if type_v == "clusteredBarChart":
+            obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = lit(45)
         montrer = (len(valeurs) > 1 or bool(serie)) if legende is None else legende
         obj["legend"] = [{"properties": {"show": lit(montrer), "position": lit("Top"), "fontSize": lit(9), "labelColor": couleur(GRIS_DOUX)}}]
-        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(8), "color": couleur(GRIS_DOUX)}}]
+        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(9), "color": couleur("#3A4658")}}]
         if points:
             obj["dataPoint"] = points
         return self.graphique(cle, type_v, x, y, w, h, titre, categorie, valeurs, serie=serie, tri=tri, sous_titre=sous_titre, objets=obj, noms=noms)
 
 
+MOBILE = f"{SCHEMA}/item/report/definition/visualContainerMobileState/2.7.0/schema.json"
+M_W, M_MARGE, M_GAP = 320, 8, 8
+
+
+def mobile(p, lignes):
+    """Place les visuels de la page sur le canevas mobile. lignes : liste de lignes ; une ligne = [(clé, hauteur, titre court)] à 1 ou 2 visuels."""
+    par_nom = {v["name"]: v for v in p.visuels}
+
+    def poser(cle, x, y, w, h, z, titre=None, taille=None, sous=None):
+        v = par_nom[ident(p.nom, cle)]
+        m = {"$schema": MOBILE, "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z}}
+        vco = {}
+        if titre:
+            vco["title"] = [{"properties": {"show": lit(True), "text": lit(titre), "fontSize": lit(10)}}]
+        if "subTitle" in v["visual"].get("visualContainerObjects", {}):
+            vco["subTitle"] = [{"properties": {"show": lit(True), "text": lit(sous), "fontSize": lit(9)}}] if sous else [{"properties": {"show": lit(False)}}]
+        if vco:
+            m["visualContainerObjects"] = vco
+        if taille:
+            m["objects"] = {"labels": [{"properties": {"fontSize": lit(taille)}}]}
+        v["_mobile"] = m
+
+    poser("hdr", 0, 0, M_W, 84, 0)
+    poser("logo", 8, 6, 140, 38, 1000)
+    poser("m_title", 8, 46, 304, 32, 2000)
+    y, z = 92, 3000
+    for ligne in lignes:
+        n = len(ligne)
+        w = (M_W - 2 * M_MARGE - (n - 1) * M_GAP) // n
+        for i, item in enumerate(ligne):
+            cle, h, titre = item[0], item[1], item[2] if len(item) > 2 else None
+            taille = item[3] if len(item) > 3 else None
+            sous = item[4] if len(item) > 4 else None
+            poser(cle, M_MARGE + i * (w + M_GAP), y, w, h, z, titre, taille, sous)
+            z += 1000
+        y += max(i[1] for i in ligne) + M_GAP
+
+
 def page_overview():
-    p = P("overview", "Overview", "One model, served by an API and audited cell by cell in a cube · IBM HR attrition, 1,470 employees")
+    p = P("overview", "Overview", "One model, served by an API and audited cell by cell in a cube · 1,470 employees (IBM HR sample)")
     p.etat()
     y = 120
     p.kpi("k_emp", "[Employees]", "Employees", 16, y)
     p.kpi("k_obs", "[Observed leavers]", "Observed leavers", 268, y)
-    p.kpi("k_exp", "[Expected leavers (API)]", "Expected leavers · live API", 520, y, col=BLUE)
-    p.kpi("k_flag", "[Flagged employees]", "Flagged at risk · threshold 0.5", 772, y, col=VIOLET)
-    p.kpi("k_z", "[z (API)]", "Calibration gap z = (O − E) / √V", 1024, y, w=240, couleur_texte_mesure="[Colour status (API)]")
+    p.kpi("k_exp", "[Expected leavers (API)]", "Expected leavers (live API)", 520, y, col=BLUE)
+    p.kpi("k_flag", "[Flagged employees]", "Flagged at risk (≥ 50%)", 772, y, col=VIOLET)
+    p.kpi("k_z", "[z (API)]", "Calibration gap z", 1024, y, w=240, couleur_texte_mesure="[Colour status (API)]")
     deux = couleurs_series(("[Observed leavers]", NAVY), ("[Expected leavers (API)]", TEAL))
     p.barres("dept", "clusteredColumnChart", 16, 224, 400, 484, "Observed and expected leavers by department", "Employees.Department",
              ["[Observed leavers]", "[Expected leavers (API)]"], sous_titre="Expected = sum of the probabilities returned by the API",
@@ -311,6 +353,10 @@ def page_overview():
         "1. MLOps: a logistic regression (v9) is trained, tested and served by a public API.",
         "2. On every refresh, Power BI sends the 1,470 profiles to the API and stores the probabilities.",
         "3. XP-Cube: the sum of the probabilities becomes a cube measure, compared with the observed departures in every cell."])
+    mobile(p, [[("etat", 76)], [("k_emp", 70, "Employees", 22), ("k_obs", 70, "Observed leavers", 22)],
+               [("k_exp", 70, "Expected (live API)", 22), ("k_flag", 70, "Flagged at risk", 22)], [("k_z", 70, "Calibration gap z", 22)],
+               [("dept", 260, "Observed vs expected by department")], [("role", 360, "Observed vs expected by job role")],
+               [("bands", 230)], [("how", 250)]])
     return p
 
 
@@ -336,10 +382,13 @@ def page_live():
     p.barres("avg_role", "clusteredBarChart", 668, 192, 596, 252, "Average risk by job role", "Employees.JobRole", ["[Average risk (API)]"],
              tri=("[Average risk (API)]", "Descending"), noms={"Employees.JobRole": "Job role", "[Average risk (API)]": "Average risk"},
              points=couleurs_series(("[Average risk (API)]", BLUE)), legende=False)
-    p.barres("shap", "clusteredBarChart", 668, 456, 596, 252, "What drives the model: SHAP importance", "Shap.Feature", ["[SHAP importance]"],
+    p.barres("shap", "clusteredBarChart", 668, 456, 596, 252, "What drives the model: top 10 features (SHAP)", "Shap.Feature", ["[SHAP importance]"],
              tri=("[SHAP importance]", "Descending"), sous_titre="Mean absolute SHAP value of each input (log-odds), all employees",
              noms={"Shap.Feature": "Feature", "[SHAP importance]": "Importance"}, points=couleurs_series(("[SHAP importance]", TEAL)), legende=False,
              etiquettes=False)
+    mobile(p, [[("etat", 76)], [("s_dept", 60)], [("s_role", 60)], [("s_ot", 60)],
+               [("k_avg", 66, "Average risk", 20), ("k_flag", 66, "Flagged", 20)], [("k_caught", 66, "Leavers caught", 20), ("k_prec", 66, "Precision", 20)],
+               [("k_rec", 66, "Recall", 20)], [("avg_role", 340)], [("top", 420)], [("shap", 340, "What drives the model (SHAP)")]])
     return p
 
 
@@ -368,6 +417,9 @@ def page_served():
              noms={"Employees.OverTime": "Overtime", "[z (API)]": "z"}, points=couleur_par_mesure("[Colour status (API)]"), legende=False)
     p.barres("z_lvl", "clusteredColumnChart", 1002, 378, 262, 330, "z by job level", "Employees.JobLevel", ["[z (API)]"],
              noms={"Employees.JobLevel": "Job level", "[z (API)]": "z"}, points=couleur_par_mesure("[Colour status (API)]"), legende=False)
+    mobile(p, [[("etat", 76)], [("s_set", 84)], [("k_o", 70, "O · observed", 22), ("k_e", 70, "E · expected (API)", 22)],
+               [("k_gap", 70, "O − E", 22), ("k_ratio", 70, "O / E", 22)], [("k_z", 70, "z = (O − E) / √V", 22)],
+               [("z_dept", 240, "z by department", None, "Red: outside ±1.96 · green: within")], [("z_ot", 230)], [("z_lvl", 230)], [("mat", 420)]])
     return p
 
 
@@ -375,10 +427,10 @@ def page_cube():
     p = P("cube", "Cube audit and repair", "XP-Cube study: the additive measures N, O, E, V and what each recalibration policy leaves in the cells")
     y = 78
     p.segment("s_pol", "CubeScores.Policy", "Recalibration policy", 16, y, 300, 60, unique=True, defaut="LR-lin + Platt")
-    p.segment("s_fold", "CubeScores.Fold", "Test fold (the audit is done fold by fold)", 324, y, 240, 60, unique=True, defaut="Fold 1")
+    p.segment("s_fold", "CubeScores.Fold", "Test fold (audit fold by fold)", 324, y, 240, 60, unique=True, defaut="Fold 1")
     for i, (m, t, c) in enumerate([("[N]", "N · individuals", NAVY), ("[O]", "O · observed", NAVY), ("[E]", "E · expected", BLUE), ("[V]", "V · variance", BLUE)]):
         p.kpi(f"k{i}", m, t, 576 + i * 138, y, 130, 60, taille=18, col=c)
-    p.kpi("k_z", "[z]", "z of the selection", 1128, y, 136, 60, taille=18, couleur_texte_mesure="[Colour status]")
+    p.kpi("k_z", "[z]", "z (selection)", 1128, y, 136, 60, taille=18, couleur_texte_mesure="[Colour status]")
     noms = {"[Cell status]": "Status", "Employees.JobRole": "Job role", "[O - E]": "O − E", "Policies.Policy": "Policy", "[Dispersion by policy]": "Dispersion"}
     p.tableau("mat", 16, 150, 640, 558, "Cells of the cube: job roles", ["Employees.JobRole", "[N]", "[O]", "[E]", "[O - E]", "[z]", "[Cell status]"],
               noms=noms, tri=("[z]", "Descending"),
@@ -391,6 +443,9 @@ def page_cube():
     p.barres("z_role", "clusteredBarChart", 668, 452, 596, 256, "Standardized gap z by job role, selected policy", "Employees.JobRole", ["[z]"],
              tri=("[z]", "Descending"), sous_titre="Red: outside the ±1.96 band · green: within · grey: too small",
              noms=noms, points=couleur_par_mesure("[Colour status]"), legende=False)
+    mobile(p, [[("s_pol", 60)], [("s_fold", 60, "Test fold")], [("k0", 66, "N", 20), ("k1", 66, "O · observed", 20)],
+               [("k2", 66, "E · expected", 20), ("k3", 66, "V · variance", 20)], [("k_z", 66, "z of the selection", 20)],
+               [("phi", 320, "Dispersion by policy", None, "Mean of z² over job roles (1 = calibrated)")], [("z_role", 340, "z by job role", None, "Red: outside ±1.96 · green: within")], [("mat", 420)]])
     return p
 
 
@@ -400,9 +455,9 @@ def page_mlops():
     y = 120
     p.kpi("k_auc", "[ROC AUC (v9)]", "Test ROC AUC · v9", 16, y, 200, 84)
     p.kpi("k_brier", "[Brier score (v9)]", "Brier score · v9", 224, y, 200, 84)
-    p.kpi("k_c9", "[Business cost (v9)]", "Business cost · v9 (served)", 432, y, 200, 84, col=BLUE)
-    p.kpi("k_c7", "[Business cost (v7)]", "Business cost · v7 (previous)", 640, y, 200, 84, col=VIOLET)
-    p.kpi("k_psi", "[Features above PSI 0.25]", "Features in drift (PSI > 0.25)", 848, y, 200, 84, col=TEAL)
+    p.kpi("k_c9", "[Business cost (v9)]", "Cost · v9 (served)", 432, y, 200, 84, col=BLUE)
+    p.kpi("k_c7", "[Business cost (v7)]", "Cost · v7 (previous)", 640, y, 200, 84, col=VIOLET)
+    p.kpi("k_psi", "[Features above PSI 0.25]", "Features in drift", 848, y, 200, 84, col=TEAL)
     p.kpi("k_model", "[Model served]", "Model served now", 1056, y, 208, 84, col=TEAL)
     p.barres("errors", "clusteredColumnChart", 16, 216, 410, 240, "Errors on the 294 test profiles", "ModelMetrics.Metric", ["[Metric value]"],
              serie="ModelMetrics.Model", sous_titre="v9 misses more leavers, v7 raises more false alarms: same total cost",
@@ -411,8 +466,8 @@ def page_mlops():
     p.tableau("ab", 16, 468, 410, 240, "Online A/B test: cost difference v7 − v9",
               ["AbTest.Design", "AbTest.Sample", "[Cost difference]", "[CI low]", "[CI high]"],
               noms={"AbTest.Design": "Design", "AbTest.Sample": "Sample", "[Cost difference]": "Difference", "[CI low]": "95% low", "[CI high]": "95% high"},
-              sous_titre="Both intervals contain zero: no detectable difference between the models")
-    p.barres("drift", "clusteredBarChart", 438, 216, 420, 492, "Input drift: PSI per feature", "Drift.Feature", ["[PSI]"],
+              sous_titre="Both intervals contain zero: no detectable difference")
+    p.barres("drift", "clusteredBarChart", 438, 216, 420, 492, "Input drift: the 12 most shifted features", "Drift.Feature", ["[PSI]"],
              tri=("[PSI]", "Descending"), sous_titre="Test set against training set · alert above 0.25",
              noms={"Drift.Feature": "Feature"}, points=couleurs_series(("[PSI]", TEAL)), legende=False, etiquettes=False)
     p.barres("arms", "clusteredColumnChart", 870, 216, 394, 240, "Mean cost per profile in each arm", "AbArms.Arm", ["[Mean cost per profile]"],
@@ -422,6 +477,11 @@ def page_mlops():
         "11 min 52 s from an injected drift to the alert.", "17 min 59 s from the drift to a new model in production, with no manual step.",
         "219 automated tests on every change; ONNX inference about 50 times faster.",
         "Deployment by GitOps (Argo CD): a rollback is a commit."])
+    mobile(p, [[("etat", 76)], [("k_auc", 70, "Test ROC AUC", 22), ("k_brier", 70, "Brier score", 22)],
+               [("k_c9", 70, "Cost · v9 (served)", 22), ("k_c7", 70, "Cost · v7 (previous)", 22)],
+               [("k_psi", 70, "Features in drift", 22), ("k_model", 70, "Model served", 22)],
+               [("errors", 280, "Errors on 294 test profiles")], [("arms", 240, "Mean cost per arm")], [("ab", 230, "A/B test: v7 − v9", None, "Both intervals contain zero: no difference")],
+               [("drift", 360, "Input drift (PSI)")], [("ops", 290)]])
     return p
 
 
@@ -468,7 +528,10 @@ def generer_rapport():
         ecrire(dp / "page.json", {"$schema": f"{SCHEMA}/item/report/definition/page/2.0.0/schema.json", "name": p.id, "displayName": p.titre,
                                   "displayOption": "FitToPage", "height": 720, "width": 1280})
         for v in p.visuels:
+            m = v.pop("_mobile", None)
             ecrire(dp / "visuals" / v["name"] / "visual.json", v)
+            if m:
+                ecrire(dp / "visuals" / v["name"] / "mobile.json", m)
     return pages
 
 

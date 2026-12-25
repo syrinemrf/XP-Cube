@@ -4,10 +4,10 @@
   "position": {
     "x": 1024,
     "y": 120,
-    "z": 11000,
+    "z": 12000,
     "height": 92,
     "width": 240,
-    "tabOrder": 11000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calibration gap z = (O − E) / √V'"
+                  "Value": "'Calibration gap z'"
                 }
               }
             },

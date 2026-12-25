@@ -3,10 +3,10 @@
   "name": "a49786528f865c0788f7",
   "position": {
     "x": 224,
-    "y": 35,
+    "y": 0,
     "z": 4000,
-    "height": 22,
-    "width": 800,
+    "height": 40,
+    "width": 780,
     "tabOrder": 4000
   },
   "visual": {
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "XP-Cube study: the additive measures N, O, E, V and what each recalibration policy leaves in the cells",
+                    "value": "Cube audit and repair",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#C9D6EA"
+                      "fontSize": "17pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

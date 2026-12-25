@@ -16,7 +16,7 @@ Les données sont fictives (jeu IBM HR) : le rapport ne doit servir à aucune d�
 | `AttriCube.Report/` | 5 pages, thème et logo AttriCube |
 | `data/` | Fichiers CSV lus par le rapport (depuis GitHub, donc sans passerelle) |
 | `logo/` | Logo en couleur et en blanc, avec et sans le nom |
-| `_generateur/` | `preparer_donnees.py` (CSV), `logo.py` (logo), `generer_pbip.py` (projet Power BI) |
+| `_generateur/` | `preparer_donnees.py` (CSV), `logo.py` (logo), `generer_pbip.py` (projet Power BI), `verifier_textes.py` (contrôle des textes) |
 
 ## Pages
 
@@ -30,6 +30,15 @@ Les données sont fictives (jeu IBM HR) : le rapport ne doit servir à aucune d�
 
 Le bandeau sous l'en-tête est vert quand les scores viennent de l'API en direct. Il passe au rouge si l'API
 n'a pas répondu : le rapport affiche alors l'instantané `data/api_snapshot.csv`.
+
+## Version mobile
+
+Chaque page a une mise en page pour téléphone (visuels empilés sur une colonne, titres courts). Elle s'affiche
+automatiquement dans l'application Power BI Mobile en mode portrait. Dans Desktop : *Affichage > Mise en page mobile*.
+Un lien « Publier sur le web » ouvert dans un navigateur de téléphone montre la version bureau réduite, pas la version mobile.
+
+`python _generateur/verifier_textes.py` mesure tous les titres, sous-titres et zones de texte (bureau et mobile) et
+signale ceux qui dépasseraient de leur cadre.
 
 ## Ouvrir et actualiser (Power BI Desktop)
 

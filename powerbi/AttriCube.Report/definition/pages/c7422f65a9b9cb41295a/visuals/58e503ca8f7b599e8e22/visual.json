@@ -4,10 +4,10 @@
   "position": {
     "x": 1128,
     "y": 78,
-    "z": 12000,
+    "z": 13000,
     "height": 60,
     "width": 136,
-    "tabOrder": 12000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'z of the selection'"
+                  "Value": "'z (selection)'"
                 }
               }
             },

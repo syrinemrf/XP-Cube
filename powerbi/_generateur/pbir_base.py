@@ -247,7 +247,7 @@ class Page:
                 "valueAxis": [{"properties": {"show": lit(True), "fontSize": lit(9),
                                               "fontColor": couleur(NEUTRE), "gridlineShow": lit(True),
                                               "gridlineStyle": lit(1), "gridlineColor": couleur(GRILLE)}}],
-                "labels": [{"properties": {"show": lit(True), "fontSize": lit(8),
+                "labels": [{"properties": {"show": lit(True), "fontSize": lit(9),
                                            "color": couleur(GRIS_DOUX)}}],
             }
         if ref_line is not None:

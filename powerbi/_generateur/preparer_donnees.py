@@ -81,10 +81,10 @@ pd.DataFrame([
 pd.DataFrame([("A: v9 (served)", ab["n"]["A"], ab["cost"]["A"]), ("B: v7 (previous)", ab["n"]["B"], ab["cost"]["B"])],
              columns=["Arm", "Employees", "MeanCost"]).to_csv(OUT / "mlops_ab_arms.csv", index=False)
 dr = json.load(open(MLOPS / "reports/drift.json"))
-pd.DataFrame([{"Feature": c["column"], "PSI": c["psi"], "Drifted": "Yes" if c["drift"] else "No"} for c in dr["columns"] if c.get("psi") is not None]
-             ).to_csv(OUT / "mlops_drift.csv", index=False)
+drift = pd.DataFrame([{"Feature": c["column"], "PSI": c["psi"], "Drifted": "Yes" if c["drift"] else "No"} for c in dr["columns"] if c.get("psi") is not None])
+drift.sort_values("PSI", ascending=False).head(12).to_csv(OUT / "mlops_drift.csv", index=False)      # les 12 variables les plus décalées
 sh = json.load(open(MLOPS / "reports/shap_importance.json"))["importance"]
-pd.DataFrame(sorted(sh.items(), key=lambda kv: -kv[1]), columns=["Feature", "Importance"]).to_csv(OUT / "mlops_shap.csv", index=False)
+pd.DataFrame(sorted(sh.items(), key=lambda kv: -kv[1])[:10], columns=["Feature", "Importance"]).to_csv(OUT / "mlops_shap.csv", index=False)
 
 for f in sorted(OUT.glob("*.csv")):
     print(f"{f.name:28s} {sum(1 for _ in open(f, encoding='utf-8')) - 1:6d} lignes")
