@@ -1,0 +1,69 @@
+table LiveScores
+	lineageTag: 7ea9651a-958c-53dc-8962-7ec304ad5d1f
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: d529e6d1-0c8d-51d2-9fa0-b1768616413e
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Probability
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 23256d57-2f8e-59b3-8be4-0abe2df80486
+		summarizeBy: none
+		sourceColumn: Probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag
+		dataType: int64
+		formatString: 0
+		lineageTag: ebffd53a-6622-599a-9e9a-1b78d78841e6
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: f2dbc5d0-79dc-53be-a598-b5a1ff746437
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskBand
+		dataType: string
+		lineageTag: 11841d50-cdc3-5035-b2a6-05daaf2c43a4
+		summarizeBy: none
+		sourceColumn: RiskBand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LiveScores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/employees.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"EmployeeNumber", Int64.Type}, {"DailyRate", type number}, {"DistanceFromHome", type number}, {"HourlyRate", type number}, {"MonthlyIncome", type number}, {"MonthlyRate", type number}, {"NumCompaniesWorked", type number}, {"PercentSalaryHike", type number}, {"TotalWorkingYears", type number}, {"TrainingTimesLastYear", type number}, {"YearsAtCompany", type number}, {"YearsInCurrentRole", type number}, {"YearsSinceLastPromotion", type number}, {"YearsWithCurrManager", type number}}, "en-US"),
+				    Variables = Table.SelectColumns(Types, {"DailyRate", "DistanceFromHome", "HourlyRate", "MonthlyIncome", "MonthlyRate", "NumCompaniesWorked", "PercentSalaryHike", "TotalWorkingYears", "TrainingTimesLastYear", "YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrManager", "BusinessTravel", "Department", "EducationField", "JobRole", "OverTime", "Education", "EnvironmentSatisfaction", "JobInvolvement", "JobLevel", "JobSatisfaction", "PerformanceRating", "RelationshipSatisfaction", "StockOptionLevel", "WorkLifeBalance"}),
+				    Identifiants = Types[EmployeeNumber],
+				    Paquets = List.Split(Table.ToRecords(Variables), 500),
+				    Appel = (paquet as list) as list => Json.Document(Web.Contents("https://scoring-api-652468440725.europe-west1.run.app/predict", [Headers = [#"Content-Type" = "application/json"], Content = Json.FromValue([instances = paquet]), Timeout = #duration(0, 0, 3, 0)]))[predictions],
+				    Predictions = List.Combine(List.Transform(Paquets, Appel)),
+				    Direct = Table.FromColumns({Identifiants, List.Transform(Predictions, each [probability]), List.Transform(Predictions, each [prediction])}, {"EmployeeNumber", "Probability", "Flag"}),
+				    DirectSource = Table.AddColumn(Direct, "Source", each "Live API", type text),
+				    Secours0 = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/api_snapshot.csv"), [Delimiter = ",", Encoding = 65001]), [PromoteAllScalars = true]),
+				    Secours = Table.AddColumn(Secours0, "Source", each "Stored snapshot", type text),
+				    Choix = try Table.Buffer(DirectSource) otherwise Secours,
+				    Typee = Table.TransformColumnTypes(Choix, {{"EmployeeNumber", Int64.Type}, {"Probability", type number}, {"Flag", Int64.Type}}, "en-US"),
+				    Bande = Table.AddColumn(Typee, "RiskBand", each if [Probability] >= 0.5 then "3: High (50% and over)" else if [Probability] >= 0.2 then "2: Medium (20% to 49%)" else "1: Low (under 20%)", type text)
+				in
+				    Bande
+
+	annotation PBI_ResultType = Table

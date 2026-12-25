@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AttriCube"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a37ab06-9be6-5695-8c84-b8f20fc661bd"
+  }
+}

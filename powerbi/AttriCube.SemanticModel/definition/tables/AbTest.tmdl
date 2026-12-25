@@ -1,0 +1,69 @@
+table AbTest
+	lineageTag: 35d3176c-377d-5cb9-884a-7e59908a36ea
+
+	column Design
+		dataType: string
+		lineageTag: d9e34f22-bec7-5bda-b277-caccb11365a2
+		summarizeBy: none
+		sourceColumn: Design
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sample
+		dataType: string
+		lineageTag: a15a05d7-0113-5e0d-85f1-a9c5e203e0bf
+		summarizeBy: none
+		sourceColumn: Sample
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostDifference
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0dce20aa-b09d-55d3-90ee-a6e4e4f301f0
+		summarizeBy: none
+		sourceColumn: CostDifference
+
+		annotation SummarizationSetBy = Automatic
+
+	column CiLow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c07dde0-a6b2-550d-972a-d73686c37d18
+		summarizeBy: none
+		sourceColumn: CiLow
+
+		annotation SummarizationSetBy = Automatic
+
+	column CiHigh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3639f632-aebd-5e91-acdb-6d59f3b09b0e
+		summarizeBy: none
+		sourceColumn: CiHigh
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 02771f9a-00c4-5655-9981-fb9421140ec6
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AbTest = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/mlops_ab_test.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"Design", "Sample", "CostDifference", "CiLow", "CiHigh", "Order"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Design", type text}, {"Sample", type text}, {"CostDifference", type number}, {"CiLow", type number}, {"CiHigh", type number}, {"Order", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AttriCube"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1301f91e-833a-523d-8d61-c5df03b005be"
+  }
+}

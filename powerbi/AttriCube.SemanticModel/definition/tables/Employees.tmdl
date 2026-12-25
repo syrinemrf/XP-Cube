@@ -1,0 +1,140 @@
+table Employees
+	lineageTag: f6378c56-3f07-504f-bf50-051123b498d6
+
+	column EmployeeNumber
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 110ebddc-c21a-5ef4-bdc9-49bebd2b69ae
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 9e30cab0-4bc7-597b-b353-fcf8f825eb59
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: ec0b2373-3d0b-5e7c-983e-79b0da2f3992
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: string
+		lineageTag: be80b769-1dd6-5edc-b091-ae8114b4b4e6
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTime
+		dataType: string
+		lineageTag: 6a3b2ddc-1711-5871-8123-8b64e2871d75
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessTravel
+		dataType: string
+		lineageTag: 6703c6b7-ac92-5202-a3a4-2a97b442dead
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 59f69610-5660-5457-8cdb-c90c72ecc03a
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBand
+		dataType: string
+		lineageTag: c4034e2b-ffe4-508c-9fc3-376729b5d147
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenureBand
+		dataType: string
+		lineageTag: 30231b75-67e4-53dd-84c5-ac7bd82c2224
+		summarizeBy: none
+		sourceColumn: TenureBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBand
+		dataType: string
+		lineageTag: 2f1ef63f-0a43-567d-a61d-92b8d59bb525
+		summarizeBy: none
+		sourceColumn: IncomeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyIncome
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bd29bdb7-2042-5a64-83ba-823d3bedec8d
+		summarizeBy: none
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsAtCompany
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 341ddeab-5d2c-5865-a2c0-82ee1169350b
+		summarizeBy: none
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: ec687654-8e46-5209-be91-58c897d4b8cf
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Left
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ca3b0c2-9edd-5fcb-892d-5042bc99974e
+		summarizeBy: none
+		sourceColumn: Left
+
+		annotation SummarizationSetBy = Automatic
+
+	column MLOpsSet
+		dataType: string
+		lineageTag: d80d9947-99f8-52b2-a307-24c4a26fb788
+		summarizeBy: none
+		sourceColumn: MLOpsSet
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Employees = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/employees.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"EmployeeNumber", "Department", "JobRole", "JobLevel", "OverTime", "BusinessTravel", "Gender", "AgeBand", "TenureBand", "IncomeBand", "MonthlyIncome", "YearsAtCompany", "Attrition", "Left", "MLOpsSet"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"EmployeeNumber", Int64.Type}, {"Department", type text}, {"JobRole", type text}, {"JobLevel", type text}, {"OverTime", type text}, {"BusinessTravel", type text}, {"Gender", type text}, {"AgeBand", type text}, {"TenureBand", type text}, {"IncomeBand", type text}, {"MonthlyIncome", type number}, {"YearsAtCompany", type number}, {"Attrition", type text}, {"Left", Int64.Type}, {"MLOpsSet", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

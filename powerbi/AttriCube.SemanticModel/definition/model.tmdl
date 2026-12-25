@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Employees", "LiveScores", "ApiInfo", "Policies", "CubeScores", "ModelMetrics", "AbTest", "AbArms", "Drift", "Shap", "Indicators"]
+
+ref table Employees
+ref table LiveScores
+ref table ApiInfo
+ref table Policies
+ref table CubeScores
+ref table ModelMetrics
+ref table AbTest
+ref table AbArms
+ref table Drift
+ref table Shap
+ref table Indicators

@@ -1,0 +1,86 @@
+table CubeScores
+	lineageTag: 58818b1f-7dbc-5308-8f00-5b084b9fadf1
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 0959f4fe-58df-563a-9a1c-c86e439129c8
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Policy
+		dataType: string
+		lineageTag: b43775dd-015e-5266-bf3f-f3032216d478
+		summarizeBy: none
+		sourceColumn: Policy
+		sortByColumn: PolicyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyOrder
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: bc0dcb14-0347-556f-8fe9-1c56e437f0d0
+		summarizeBy: none
+		sourceColumn: PolicyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyFamily
+		dataType: string
+		lineageTag: 7c342fe0-957c-5d50-9b54-39267fedd22f
+		summarizeBy: none
+		sourceColumn: PolicyFamily
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fold
+		dataType: string
+		lineageTag: 7b58b6fe-e9fb-5b4d-b883-59c6123b50ee
+		summarizeBy: none
+		sourceColumn: Fold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Left
+		dataType: int64
+		formatString: 0
+		lineageTag: 229e4923-7ac8-5a1b-a01e-ddf00c5f9d32
+		summarizeBy: none
+		sourceColumn: Left
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prob
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 79fa6cd8-18a6-5079-843f-57d77fd585a2
+		summarizeBy: none
+		sourceColumn: Prob
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variance
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 03867c8d-6cfa-5a75-a79d-ec4f76f2dfb0
+		summarizeBy: none
+		sourceColumn: Variance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CubeScores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/cube_scores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"EmployeeNumber", "Policy", "PolicyOrder", "PolicyFamily", "Fold", "Left", "Prob", "Variance"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"EmployeeNumber", Int64.Type}, {"Policy", type text}, {"PolicyOrder", Int64.Type}, {"PolicyFamily", type text}, {"Fold", type text}, {"Left", Int64.Type}, {"Prob", type number}, {"Variance", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

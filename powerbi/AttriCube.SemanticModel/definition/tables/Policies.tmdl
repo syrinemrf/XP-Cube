@@ -1,0 +1,31 @@
+table Policies
+	lineageTag: 0536c1c7-55a7-5f2d-b12b-d424c317507a
+
+	column Policy
+		dataType: string
+		lineageTag: bf935830-1697-5ee2-ab6e-4f6874ccb618
+		summarizeBy: none
+		sourceColumn: Policy
+		sortByColumn: PolicyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyOrder
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 89f28aaa-ec03-5b2a-ab92-7d19026f61f7
+		summarizeBy: none
+		sourceColumn: PolicyOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Policies = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Policy = text, PolicyOrder = Int64.Type], {{"LR-lin (raw)", 1}, {"LR-lin + Platt", 2}, {"LR-lin + isotonic", 3}, {"LR-lin + CMC", 4}, {"LR-lin + MCB", 5}, {"LR-cat (retrained)", 6}, {"GBM", 7}, {"B1: department rate", 8}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

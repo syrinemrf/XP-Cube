@@ -1,0 +1,76 @@
+table ApiInfo
+	lineageTag: 24cf98b3-f8b8-529c-bd35-d6b47fafb7c4
+
+	column ApiVersion
+		dataType: string
+		lineageTag: 16315fe1-b661-5476-9f94-76cd2aa4878d
+		summarizeBy: none
+		sourceColumn: ApiVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelVersion
+		dataType: string
+		lineageTag: a8d41815-cd0d-55e3-8193-00fe760baca5
+		summarizeBy: none
+		sourceColumn: ModelVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelAlias
+		dataType: string
+		lineageTag: c80b45fe-c139-5c61-8715-f5d87870b065
+		summarizeBy: none
+		sourceColumn: ModelAlias
+
+		annotation SummarizationSetBy = Automatic
+
+	column Threshold
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 808e90db-3ad1-5379-88c0-88e50010de50
+		summarizeBy: none
+		sourceColumn: Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExportedAt
+		dataType: string
+		lineageTag: f5220278-775f-5eaa-918f-ed6b585a524c
+		summarizeBy: none
+		sourceColumn: ExportedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: f7e1a4ea-902a-5bfa-b421-e4aed137d0dc
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefreshedAt
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: a7087031-9f7d-5c48-96b5-5befbe820329
+		summarizeBy: none
+		sourceColumn: RefreshedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ApiInfo = m
+		mode: import
+		source =
+				let
+				    Appel = () => Json.Document(Web.Contents("https://scoring-api-652468440725.europe-west1.run.app/metadata", [Timeout = #duration(0, 0, 1, 0)])),
+				    Direct = let m = Appel() in #table({"ApiVersion", "ModelVersion", "ModelAlias", "Threshold", "ExportedAt", "Source"}, {{m[api_version], m[model][model_version], m[model][model_alias], m[threshold], m[model][exported_at], "Live API"}}),
+				    Secours0 = Table.PromoteHeaders(Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/api_snapshot_info.csv"), [Delimiter = ",", Encoding = 65001]), [PromoteAllScalars = true]),
+				    Secours = Table.AddColumn(Secours0, "Source", each "Stored snapshot", type text),
+				    Choix = try Table.Buffer(Direct) otherwise Secours,
+				    Heure = Table.AddColumn(Choix, "RefreshedAt", each DateTimeZone.RemoveZone(DateTimeZone.UtcNow()), type datetime),
+				    Types = Table.TransformColumnTypes(Heure, {{"ApiVersion", type text}, {"ModelVersion", type text}, {"ModelAlias", type text}, {"Threshold", type number}, {"ExportedAt", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

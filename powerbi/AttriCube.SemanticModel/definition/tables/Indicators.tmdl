@@ -1,0 +1,281 @@
+table Indicators
+	lineageTag: 2e8e7312-9af6-5815-acdc-84f6525ea089
+
+	/// Number of employees in the current selection.
+	measure Employees = COUNTROWS(Employees)
+		formatString: #,0
+		displayFolder: 1. Workforce
+		lineageTag: dd9df5f2-cdd6-5384-96c8-b15b2d7b7dff
+
+	/// Employees who actually left (label of the data set).
+	measure 'Observed leavers' = SUM(Employees[Left]) + 0
+		formatString: #,0
+		displayFolder: 1. Workforce
+		lineageTag: dedd5e1e-b56a-5ea7-a790-82a2203c2ae9
+
+	/// Observed leavers divided by employees.
+	measure 'Attrition rate' = DIVIDE([Observed leavers], [Employees])
+		formatString: 0.0%
+		displayFolder: 1. Workforce
+		lineageTag: 977d7c45-ed40-5b88-8f15-f5d7dd2c7255
+
+	/// Sum of the probabilities returned by the deployed API: the predictive measure E of the cube.
+	measure 'Expected leavers (API)' = SUM(LiveScores[Probability])
+		formatString: #,0.0
+		displayFolder: 2. Live model (API)
+		lineageTag: f56fc9c9-ccfd-522d-810e-ed330acad78d
+
+	/// Mean probability returned by the API.
+	measure 'Average risk (API)' = AVERAGE(LiveScores[Probability])
+		formatString: 0.0%
+		displayFolder: 2. Live model (API)
+		lineageTag: 6dece00a-714c-5d97-b4db-4eb4f5433501
+
+	/// Employees whose probability reaches the decision threshold of the API (0.5).
+	measure 'Flagged employees' = CALCULATE(COUNTROWS(LiveScores), LiveScores[Flag] = 1) + 0
+		formatString: #,0
+		displayFolder: 2. Live model (API)
+		lineageTag: e04df865-ff65-581d-b17c-a7a2bf68a32f
+
+	/// Observed leavers among the flagged employees.
+	measure 'Leavers caught' = SUMX(FILTER(LiveScores, LiveScores[Flag] = 1), RELATED(Employees[Left])) + 0
+		formatString: #,0
+		displayFolder: 2. Live model (API)
+		lineageTag: 8f4f8bdf-d3ed-5ec6-96ea-0dfe02b702a3
+
+	/// Share of flagged employees who left.
+	measure Precision = DIVIDE([Leavers caught], [Flagged employees])
+		formatString: 0%
+		displayFolder: 2. Live model (API)
+		lineageTag: c6f0602b-cf60-50a7-85ce-7dd4d60c4a0c
+
+	/// Share of leavers who were flagged.
+	measure Recall = DIVIDE([Leavers caught], [Observed leavers])
+		formatString: 0%
+		displayFolder: 2. Live model (API)
+		lineageTag: e5c188f2-3ead-5c0b-98db-bd56f81eed38
+
+	/// Positive: the model predicts fewer departures than observed.
+	measure 'Gap (observed - expected)' = [Observed leavers] - [Expected leavers (API)]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 2. Live model (API)
+		lineageTag: 9f716d0e-c153-5759-b2ea-97996dcd6179
+
+	/// 1.00 means calibrated in the cell.
+	measure 'Observed / expected' = DIVIDE([Observed leavers], [Expected leavers (API)])
+		formatString: 0.00
+		displayFolder: 2. Live model (API)
+		lineageTag: 835bb8fe-4eab-5c70-930b-74aff091316c
+
+	/// Fourth additive measure V of XP-Cube, computed on the live scores.
+	measure 'Variance (API)' = SUMX(LiveScores, LiveScores[Probability] * (1 - LiveScores[Probability]))
+		formatString: #,0.0
+		displayFolder: 2. Live model (API)
+		lineageTag: 95de478b-e191-56df-af8b-ea026777196f
+
+	/// Standardized discrepancy of the cell: (O - E) / sqrt(V).
+	measure 'z (API)' = DIVIDE([Gap (observed - expected)], SQRT([Variance (API)]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 2. Live model (API)
+		lineageTag: 3b0bef5c-3cd3-57c5-9383-e721a2ef59a3
+
+	/// Auditable cells have at least 30 employees and 5 expected leavers; the band is +/- 1.96.
+	measure 'Cell status (API)' = ```
+			VAR z = [z (API)]
+			RETURN IF([Employees] < 30 || [Expected leavers (API)] < 5, "Too small", IF(ABS(z) > 1.96, "Outside band", "Within band"))
+			```
+		displayFolder: 2. Live model (API)
+		lineageTag: 10787674-080e-5846-8fc3-99f2d58913a2
+
+	/// Colour of the cell status.
+	measure 'Colour status (API)' = SWITCH([Cell status (API)], "Outside band", "#D1495B", "Within band", "#19A88F", "#AEB6C1")
+		displayFolder: 2. Live model (API)
+		lineageTag: 38666bcf-d492-5d5b-9cc2-3499e208839f
+
+	/// Colour of an employee's risk.
+	measure 'Colour risk' = ```
+			VAR p = SELECTEDVALUE(LiveScores[Probability])
+			RETURN IF(p >= 0.5, "#D1495B", IF(p >= 0.2, "#7A5BD6", "#19A88F"))
+			```
+		displayFolder: 2. Live model (API)
+		lineageTag: d195f1b8-354c-55a5-9c4b-576d6b207edd
+
+	/// Version of the model returned by GET /metadata.
+	measure 'Model served' = "v" & MAX(ApiInfo[ModelVersion])
+		displayFolder: 3. API status
+		lineageTag: ef68eace-b901-5e99-b26a-75ad6f4eb32d
+
+	/// Version of the scoring API.
+	measure 'API version' = MAX(ApiInfo[ApiVersion])
+		displayFolder: 3. API status
+		lineageTag: 76c8e87f-7e9a-5dc4-a030-2f05faa873f6
+
+	/// Live API, or the stored snapshot when the API did not answer.
+	measure 'Score source' = MAX(ApiInfo[Source])
+		displayFolder: 3. API status
+		lineageTag: df496d6b-089e-5e71-9f98-24089187c3bb
+
+	/// One-line status of the last refresh.
+	measure 'Status line' = ```
+			VAR live = MAX(ApiInfo[Source]) = "Live API"
+			RETURN IF(live, "Connected to the deployed API", "API unreachable: stored snapshot shown") & "   ·   model v" & MAX(ApiInfo[ModelVersion]) & " (" & MAX(ApiInfo[ModelAlias]) & ")   ·   API " & MAX(ApiInfo[ApiVersion]) & "   ·   scored on " & FORMAT(MAX(ApiInfo[RefreshedAt]), "dd mmm yyyy hh:nn") & " UTC"
+			```
+		displayFolder: 3. API status
+		lineageTag: dd392952-c63d-52e8-beea-2ca80b5e7a0e
+
+	/// Green when the scores come from the live API.
+	measure 'Colour status line' = IF(MAX(ApiInfo[Source]) = "Live API", "#19A88F", "#D1495B")
+		displayFolder: 3. API status
+		lineageTag: 17bd1098-20f8-589b-8ace-9a98037f8754
+
+	/// Individuals of the cell (first additive measure).
+	measure N = COUNTROWS(CubeScores) + 0
+		formatString: #,0
+		displayFolder: 4. Cube audit
+		lineageTag: 0840a079-1ad1-5add-aaa0-688989c773a0
+
+	/// Observed departures (second additive measure).
+	measure O = SUM(CubeScores[Left]) + 0
+		formatString: #,0
+		displayFolder: 4. Cube audit
+		lineageTag: 56c0b246-0952-54df-9ac1-f2f31b970e92
+
+	/// Expected departures: sum of the probabilities (third additive measure).
+	measure E = SUM(CubeScores[Prob])
+		formatString: #,0.0
+		displayFolder: 4. Cube audit
+		lineageTag: 8b7a7c9b-9b6e-5875-ae81-f4c517ed67d4
+
+	/// Sum of p(1 - p) (fourth additive measure).
+	measure V = SUM(CubeScores[Variance])
+		formatString: #,0.0
+		displayFolder: 4. Cube audit
+		lineageTag: 993c4f5d-a592-51a3-9d07-3039e3c1a667
+
+	/// Discrepancy of the cell.
+	measure 'O - E' = [O] - [E]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 4. Cube audit
+		lineageTag: 5ad1709b-7fbb-5ba6-a590-2501db18d5d4
+
+	/// Standardized discrepancy (O - E) / sqrt(V), exact at every level.
+	measure z = DIVIDE([O] - [E], SQRT([V]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 4. Cube audit
+		lineageTag: 74284117-b6d4-5ba4-b842-3a5925ae18d8
+
+	/// Auditable cells have at least 30 individuals and 5 expected departures.
+	measure 'Cell status' = ```
+			VAR z = [z]
+			RETURN IF([N] < 30 || [E] < 5, "Too small", IF(ABS(z) > 1.96, "Outside band", "Within band"))
+			```
+		displayFolder: 4. Cube audit
+		lineageTag: d2b876b9-64e7-5922-acbc-643ac12c12d1
+
+	/// Colour of the cell status.
+	measure 'Colour status' = SWITCH([Cell status], "Outside band", "#D1495B", "Within band", "#19A88F", "#AEB6C1")
+		displayFolder: 4. Cube audit
+		lineageTag: b2cd0363-3264-53c9-a6ee-9075126cb517
+
+	/// Mean of z squared over the auditable job roles: about 1 when calibrated.
+	measure 'Dispersion (job roles)' = AVERAGEX(FILTER(VALUES(Employees[JobRole]), [N] >= 30 && [E] >= 5), [z] ^ 2)
+		formatString: 0.00
+		displayFolder: 4. Cube audit
+		lineageTag: c290f58a-ef84-5637-9dbf-c3733e78ce9e
+
+	/// Same dispersion for each recalibration policy, whatever the policy slicer.
+	measure 'Dispersion by policy' = CALCULATE([Dispersion (job roles)], REMOVEFILTERS(CubeScores[Policy], CubeScores[PolicyOrder], CubeScores[PolicyFamily]), TREATAS(VALUES(Policies[Policy]), CubeScores[Policy]))
+		formatString: 0.00
+		displayFolder: 4. Cube audit
+		lineageTag: d4d5385c-21de-5b6e-ac36-ec2e3e480960
+
+	/// Test ROC AUC of the served model.
+	measure 'ROC AUC (v9)' = CALCULATE(MAX(ModelMetrics[Value]), ModelMetrics[Metric] = "ROC AUC")
+		formatString: 0.000
+		displayFolder: 5. MLOps
+		lineageTag: 056e71d2-6801-5fda-95a6-be200b12d3e8
+
+	/// Test Brier score of the served model.
+	measure 'Brier score (v9)' = CALCULATE(MAX(ModelMetrics[Value]), ModelMetrics[Metric] = "Brier score")
+		formatString: 0.000
+		displayFolder: 5. MLOps
+		lineageTag: c547adeb-c40b-51cd-b4e6-df821abd063e
+
+	/// Missed leavers + false alarms on the 294 test profiles.
+	measure 'Business cost (v9)' = CALCULATE(MAX(ModelMetrics[Value]), ModelMetrics[Metric] = "Business cost", ModelMetrics[Model] = "v9 (served)")
+		formatString: 0
+		displayFolder: 5. MLOps
+		lineageTag: 660c2027-7848-55df-af50-cabdc385f8e2
+
+	/// Same cost for the previous model.
+	measure 'Business cost (v7)' = CALCULATE(MAX(ModelMetrics[Value]), ModelMetrics[Metric] = "Business cost", ModelMetrics[Model] = "v7 (previous)")
+		formatString: 0
+		displayFolder: 5. MLOps
+		lineageTag: 3b5c2147-2b74-5f4a-89a0-85cd28ffb306
+
+	/// Value of the selected metric.
+	measure 'Metric value' = SUM(ModelMetrics[Value])
+		formatString: 0
+		displayFolder: 5. MLOps
+		lineageTag: 0792f59a-017d-5c45-aeac-5afd0d342c56
+
+	/// Mean cost per profile, v7 minus v9.
+	measure 'Cost difference' = SUM(AbTest[CostDifference])
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 5. MLOps
+		lineageTag: c827997f-466b-5ea2-961a-0c1c2f42bd63
+
+	/// Lower bound of the 95% interval.
+	measure 'CI low' = SUM(AbTest[CiLow])
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 5. MLOps
+		lineageTag: 272f6acc-2c0a-5c5e-a88d-7f6a433ebd22
+
+	/// Upper bound of the 95% interval.
+	measure 'CI high' = SUM(AbTest[CiHigh])
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 5. MLOps
+		lineageTag: 65fe00d3-9f55-5c27-8c71-e791e07c45b9
+
+	/// Mean business cost per profile in each arm.
+	measure 'Mean cost per profile' = SUM(AbArms[MeanCost])
+		formatString: 0.000
+		displayFolder: 5. MLOps
+		lineageTag: 9fa5fb12-d61f-5d27-aece-4054fafce980
+
+	/// Population stability index of the feature (alert above 0.25).
+	measure PSI = SUM(Drift[PSI])
+		formatString: 0.000
+		displayFolder: 5. MLOps
+		lineageTag: e2f540ea-7a81-56c5-ae01-f420252d66bb
+
+	/// Mean absolute SHAP value (log-odds).
+	measure 'SHAP importance' = SUM(Shap[Importance])
+		formatString: 0.00
+		displayFolder: 5. MLOps
+		lineageTag: d3c1fc1b-9fa9-52d9-8765-b14368c819c5
+
+	/// Number of features above the drift threshold.
+	measure 'Features above PSI 0.25' = COUNTROWS(FILTER(Drift, Drift[PSI] > 0.25)) + 0
+		formatString: 0
+		displayFolder: 5. MLOps
+		lineageTag: 623f35da-4a3e-59ef-a158-c98393bfce85
+
+	column Colonne
+		dataType: string
+		isHidden
+		lineageTag: 6129f68f-e22c-59c1-b408-a7116869fd92
+		summarizeBy: none
+		sourceColumn: Colonne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicators = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Colonne = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

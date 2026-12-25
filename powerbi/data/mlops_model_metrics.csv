@@ -1,0 +1,11 @@
+Model,Metric,Value
+v9 (served),ROC AUC,0.817
+v9 (served),Brier score,0.1014
+v9 (served),Precision,0.8667
+v9 (served),Recall,0.2766
+v9 (served),Missed leavers,34.0
+v9 (served),False alarms,2.0
+v9 (served),Business cost,36.0
+v7 (previous),Missed leavers,27.0
+v7 (previous),False alarms,8.0
+v7 (previous),Business cost,35.0

@@ -1,0 +1,40 @@
+table ModelMetrics
+	lineageTag: dbf7031c-8ceb-53ae-9972-cd371cadce28
+
+	column Model
+		dataType: string
+		lineageTag: 7e660e14-8e0a-5c45-8b00-e6c9a7fc9413
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metric
+		dataType: string
+		lineageTag: eacd7a94-27fb-5430-b7bb-39158693af5f
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 94a2e08c-a8c5-537b-9f02-d003fdbc9cc0
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ModelMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/mlops_model_metrics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"Model", "Metric", "Value"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Model", type text}, {"Metric", type text}, {"Value", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

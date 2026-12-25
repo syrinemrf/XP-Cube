@@ -1,0 +1,40 @@
+table Drift
+	lineageTag: 8112cacd-4422-5db8-b4d3-ef6e5dd79cd1
+
+	column Feature
+		dataType: string
+		lineageTag: b41a561d-5215-5cc8-a660-2a30bc19accf
+		summarizeBy: none
+		sourceColumn: Feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column PSI
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10ef5ef1-0a4a-53c1-88e7-abba746233ab
+		summarizeBy: none
+		sourceColumn: PSI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Drifted
+		dataType: string
+		lineageTag: 503fa9e2-7fb7-5059-ae69-fa49bd0fc837
+		summarizeBy: none
+		sourceColumn: Drifted
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Drift = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/mlops_drift.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"Feature", "PSI", "Drifted"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Feature", type text}, {"PSI", type number}, {"Drifted", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

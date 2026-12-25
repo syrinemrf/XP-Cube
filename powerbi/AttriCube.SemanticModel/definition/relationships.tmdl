@@ -1,0 +1,7 @@
+relationship ad69940a-9347-50c0-b995-9918f040e4df
+	fromColumn: LiveScores.EmployeeNumber
+	toColumn: Employees.EmployeeNumber
+
+relationship 894d7495-3171-5175-a0a4-5a16e53aed36
+	fromColumn: CubeScores.EmployeeNumber
+	toColumn: Employees.EmployeeNumber

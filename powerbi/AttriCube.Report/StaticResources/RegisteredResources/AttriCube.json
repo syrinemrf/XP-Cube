@@ -1,0 +1,87 @@
+{
+  "name": "AttriCube",
+  "dataColors": [
+    "#3B6FD4",
+    "#19A88F",
+    "#7A5BD6",
+    "#1F3A5F",
+    "#8C96A3",
+    "#6FA8DC",
+    "#7FD1C2",
+    "#B5A3EC"
+  ],
+  "foreground": "#1F2933",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F3A5F",
+  "good": "#19A88F",
+  "neutral": "#8C96A3",
+  "bad": "#D1495B",
+  "maximum": "#1F3A5F",
+  "center": "#3B6FD4",
+  "minimum": "#DCE6F8",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2933"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1F2933"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1F2933"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2933"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6FA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "data": [
+          {
+            "fontSize": 10
+          }
+        ]
+      }
+    }
+  }
+}

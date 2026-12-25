@@ -1,0 +1,32 @@
+table Shap
+	lineageTag: 5a6a3268-640f-5c8d-aa39-6d87ad88c8af
+
+	column Feature
+		dataType: string
+		lineageTag: 6da25f47-b5bf-50d2-b92c-4a87924d1fc5
+		summarizeBy: none
+		sourceColumn: Feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importance
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6d51d85e-86b4-5d49-a9b6-f9d9ee2f6e23
+		summarizeBy: none
+		sourceColumn: Importance
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Shap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/syrinemrf/XP-Cube/main/powerbi/data/mlops_shap.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Colonnes = Table.SelectColumns(Entetes, {"Feature", "Importance"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Feature", type text}, {"Importance", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
