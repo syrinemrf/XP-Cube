@@ -1,0 +1,114 @@
+% Layout of the article and of its supplement (research-article look:
+% sans-serif title block, shaded abstract, coloured section titles).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{xpstyle}[2026/12/26 XP-Cube article layout]
+
+\RequirePackage[a4paper,left=12.4mm,right=12.4mm,top=22mm,bottom=20mm,
+  headsep=7mm,footskip=9mm,columnsep=10pt]{geometry}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\newfontfamily\xpsymfont{STIXTwoMath-Regular.otf}
+\AtBeginDocument{\renewcommand{\checkmark}{{\xpsymfont\char"2713}}}
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Scale=0.93]
+\setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.85]
+
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\definecolor{xpmain}{HTML}{1F4D2B}
+\definecolor{xpbox}{HTML}{E2E8E3}
+\RequirePackage{booktabs,multirow,array}
+\RequirePackage{microtype}
+\RequirePackage{titlesec}
+\RequirePackage[font={sf,footnotesize},labelfont=bf,labelsep=period,
+  justification=centering,singlelinecheck=true,skip=6pt]{caption}
+\captionsetup[table]{position=top,skip=4pt}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{lettrine}
+\RequirePackage{enumitem}
+\RequirePackage{qrcode}
+\RequirePackage[hidelinks]{hyperref}
+\renewcommand\UrlFont{\color{xpmain}\sffamily\small}
+
+\emergencystretch=1.5em
+\setlength{\parindent}{10pt}
+\setlist{leftmargin=1.6em,itemsep=1pt,topsep=4pt}
+
+% --- section titles -------------------------------------------------------
+\titleformat{\section}{\sffamily\bfseries\normalsize\color{xpmain}}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{4pt}
+\titleformat{\subsection}{\sffamily\bfseries\small}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{3pt}
+\titleformat{\paragraph}[runin]{\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt}{0.6em}
+
+% --- theorems -------------------------------------------------------------
+\newtheoremstyle{xp}{5pt}{5pt}{\itshape}{}{\sffamily\bfseries\small}{.}{0.5em}{}
+\theoremstyle{xp}
+\newtheorem{proposition}{Proposition}
+
+% --- tables and bibliography ---------------------------------------------
+\AtBeginEnvironment{table}{\sffamily}
+\AtBeginEnvironment{table*}{\sffamily}
+\AtBeginEnvironment{thebibliography}{\footnotesize\setlength{\itemsep}{2pt}}
+
+% --- title block ----------------------------------------------------------
+\newcommand{\xpkind}[1]{\gdef\xp@kind{#1}}\xpkind{Research Article}
+\newcommand{\xpshort}[1]{\gdef\xp@short{#1}}
+\newcommand{\xpauthors}[1]{\gdef\xp@authors{#1}}
+\newcommand{\xprunning}[1]{\gdef\xp@running{#1}}
+\newcommand{\xpaffil}[1]{\gdef\xp@affil{#1}}
+\newcommand{\xpdate}[1]{\gdef\xp@date{#1}}
+\newcommand{\xpfootinfo}[1]{\gdef\xp@footinfo{#1}}\xpfootinfo{}
+\gdef\xp@abstract{}\gdef\xp@keywords{}
+\RenewDocumentEnvironment{abstract}{+b}{\gdef\xp@abstract{#1}}{}
+\NewDocumentEnvironment{keywords}{+b}{\gdef\xp@keywords{#1}}{}
+
+\newcommand{\xp@titleblock}{%
+  \begin{minipage}{\textwidth}\raggedright
+  {\sffamily\bfseries\small \xp@kind\par}\vspace{5pt}
+  {\sffamily\bfseries\fontsize{18}{22}\selectfont\color{xpmain}\@title\par}\vspace{7pt}
+  {\sffamily\normalsize \xp@authors\par}\vspace{7pt}
+  {\sffamily\itshape\footnotesize \xp@affil\par}\vspace{6pt}
+  {\sffamily\scriptsize \xp@date\par}
+  \ifx\xp@abstract\@empty\else
+  \vspace{12pt}
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{xpbox}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+    \sffamily\small
+    {\bfseries\normalsize\color{xpmain}Abstract\par}\vspace{4pt}
+    \xp@abstract\par\vspace{7pt}
+    {\footnotesize\textbf{Keywords:} \textit{\xp@keywords}\par}
+  \end{minipage}}
+  \fi
+  \end{minipage}\vspace{16pt}}
+
+\renewcommand{\maketitle}{%
+  \if@twocolumn\twocolumn[\xp@titleblock]\else\noindent\xp@titleblock\par\fi
+  \thispagestyle{xpfirst}%
+  \ifx\xp@footinfo\@empty\else
+    \begingroup\renewcommand\thefootnote{}\footnotetext{\sffamily\scriptsize\xp@footinfo}\endgroup
+  \fi}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 0.4\columnwidth height 0.4pt\kern 2.6pt}
+
+% --- headers and footers --------------------------------------------------
+\fancypagestyle{xpfirst}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\sffamily\footnotesize\textbf{\xp@running}\quad \xp@date}%
+  \fancyfoot[R]{\sffamily\footnotesize\textbf{\thepage}--\pageref*{LastPage}}}
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\ifodd\value{page}\xp@running\else\xp@short\fi}
+\fancyhead[R]{\sffamily\footnotesize\ifodd\value{page}\xp@short\else\xp@running\fi}
+\fancyfoot[C]{\sffamily\footnotesize\thepage--\pageref*{LastPage}}
+\pagestyle{fancy}
+
+% --- drop capital ---------------------------------------------------------
+\newcommand{\xpdrop}[2]{\lettrine[lines=2,findent=1pt,nindent=0pt]{\color{xpmain}\bfseries #1}{#2}}
+
+% --- QR codes -------------------------------------------------------------
+\newcommand{\xpqr}[2]{\begin{tabular}{@{}c@{}}\qrcode[height=22mm]{#1}\\[3pt]\sffamily\scriptsize #2\end{tabular}}
+\endinput

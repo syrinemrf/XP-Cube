@@ -1,20 +1,34 @@
-\documentclass[10pt,onecolumn]{IEEEtran}
-\usepackage{amsmath,booktabs}
-\usepackage{newtxtext,newtxmath}
-\usepackage{xcolor}
-\usepackage{graphicx}
+\documentclass[9pt]{extarticle}
+\usepackage{xpstyle}
 \newcommand{\gen}[1]{gen/#1}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\tablename}{Table}
+\renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \input{gen/nums}
+
+\title{Do Summed Probabilities Add Up? Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}
+\xpkind{Supplementary Material}
+\xpshort{Supplementary Material: Do Summed Probabilities Add Up?}
+\xprunning{Kouch and Maaref, 2026}
+\xpauthors{Mohamed Aziz Kouch\textsuperscript{a} and Syrine Maaref\textsuperscript{a}}
+\xpaffil{\textsuperscript{a}IT Business School (ITBS), Nabeul, Tunisia. Academic Supervisor: Dr.~Safa Fennia}
+\xpdate{December 2026}
+
 \begin{document}
-\title{Supplementary Material\\ Do Summed Probabilities Add Up? Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}
-\author{Syrine Maaref \qquad Mohamed Aziz Kouch\\ ITBS, Information Technology \& Business School, Nabeul, Tunisia}
 \maketitle
 
 This document gives the complete tables summarized in the paper. All values are produced by \texttt{etude2/tables.py} from the raw outputs of the replication package (\texttt{github.com/syrinemrf/XP-Cube}). Tables~S3 and~S4 belong to the sensitivity analysis added after the runs: all simulations were run a second time with the same seeds, and a second set of metrics was computed on cells fixed by the scores of LR-lin + Platt, identical for all methods. The second run reproduces the \nReproCols{} stored metrics of the \nReproRows{} rows of the first run with a maximal absolute difference of \nReproMax, and the optimizer of CMC (L-BFGS) reported \nLbfgsFail{} convergence failures in \nLbfgsCalls{} fits.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/roc.pdf}
+\caption{ROC curves of the three algorithms on out-of-fold scores (repetition 0).}\label{fig:roc}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/scale.pdf}
+\caption{SSAS processing time against fact-table size (1\,470 to 1.47 million rows per measure group; medians of 10, 10, 5 and 3 runs, interleaved, after a warm-up). The predictive measure group costs about as much as the descriptive one; refreshing scores alone avoids reprocessing dimensions and descriptive facts, which dominate below about $10^5$ rows.}\label{fig:scale}
+\end{figure}
 
 \begin{table}[h]
 \centering
@@ -119,6 +133,4 @@ Dice department $\times$ set & 5.79 [5.34--6.82] & 3.93 [3.84--4.20] \\
 \end{tabular}
 \end{table}
 
-\input{fig_roc}
-\input{fig_scale}
 \end{document}

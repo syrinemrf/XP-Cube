@@ -1,29 +1,21 @@
-\documentclass[conference]{IEEEtran}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
-\fi
-\usepackage{amsmath,amsthm}
-\usepackage{newtxtext,newtxmath}
-\usepackage{flushend}
-\renewcommand{\paragraph}[1]{\par\vspace{2pt}\textit{#1}\hspace{0.5em}}
-\newtheorem{proposition}{Proposition}
-\usepackage{booktabs,multirow,array}
-\usepackage{microtype}\emergencystretch=1.5em
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
-\renewcommand\UrlFont{\color{blue}\rmfamily}
+\documentclass[9pt,twocolumn]{extarticle}
+\usepackage{xpstyle}
 \newcommand{\gen}[1]{gen/#1}
 \input{gen/nums}
 
+\title{Do Summed Probabilities Add Up? Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}
+\xpshort{Do Summed Probabilities Add Up? Calibration of Predictive Measures along OLAP Hierarchies}
+\xprunning{Kouch and Maaref, 2026}
+\xpauthors{Mohamed Aziz Kouch\textsuperscript{a} and Syrine Maaref\textsuperscript{a}}
+\xpaffil{\textsuperscript{a}IT Business School (ITBS), Nabeul, Tunisia. Academic Supervisor: Dr.~Safa Fennia}
+\xpdate{December 2026}
+\xpfootinfo{Academic supervisor: Dr.~Safa Fennia.\\[2pt]
+Source code, data scripts and raw outputs are available at \url{https://github.com/syrinemrf/XP-Cube}; the live dashboard is linked by the QR code at the end of the paper.}
+\input{sec_abstract}
+
 \begin{document}
-\title{Do Summed Probabilities Add Up?\\ Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}
-\author{\IEEEauthorblockN{Syrine Maaref \qquad Mohamed Aziz Kouch}
-\IEEEauthorblockA{ITBS, Information Technology \& Business School\\ Nabeul, Tunisia}}
 \maketitle
 
-\input{sec_abstract}
 \input{sec_intro}
 \input{sec_related}
 \input{sec_method}
@@ -32,7 +24,13 @@
 \input{sec_discussion}
 
 \section*{Data and Code Availability}
-IBM HR Analytics and HR\_comma\_sep are public Kaggle data sets, the Saudi survey is on Mendeley Data, and Credit and Adult are downloaded from OpenML by a script that checks their SHA-256 (Sect.~\ref{sec:setup}). The protocol with its dated addendum, the experiment code and its unit tests, the SQL, MDX and PowerShell scripts and the XMLA definition of the cube, and all raw outputs are in the replication package (\url{https://github.com/syrinemrf/XP-Cube}).
+IBM HR Analytics and HR\_comma\_sep are public Kaggle data sets, the Saudi survey is on Mendeley Data, and Credit and Adult are downloaded from OpenML by a script that checks their SHA-256 (Sect.~\ref{sec:setup}). The protocol with its dated addendum, the experiment code and its unit tests, the SQL, MDX and PowerShell scripts and the XMLA definition of the cube, and all raw outputs are in the replication package (\url{https://github.com/syrinemrf/XP-Cube}). A public Power~BI dashboard, stored in the package (\texttt{powerbi/}), applies the audit to the scores served by a deployed model.
+
+\noindent\begin{minipage}{\columnwidth}\vspace{4pt}
+Both are reachable from these codes:\par\vspace{6pt}
+\centering
+\xpqr{https://github.com/syrinemrf/XP-Cube}{Replication package (GitHub)}\hspace{9mm}\xpqr{https://app.powerbi.com/view?r=eyJrIjoiOTYxYjAxZTctMmRiNC00YTA4LTk1ZDUtZWZkZDliMmZjM2Q2IiwidCI6ImE2MmVlN2M0LWVkMmQtNDk5MS1iNGI4LTMxMjBlODMzM2UxMSJ9}{Live dashboard (Power~BI)}
+\end{minipage}
 
 \section*{Use of AI Tools}
 An AI assistant was used for coding, reference retrieval and editing. Every reference was checked against Crossref or the publisher record; the authors take responsibility for the content.
