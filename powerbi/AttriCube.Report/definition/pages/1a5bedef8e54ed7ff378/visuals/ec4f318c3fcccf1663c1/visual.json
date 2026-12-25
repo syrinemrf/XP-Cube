@@ -3,11 +3,11 @@
   "name": "ec4f318c3fcccf1663c1",
   "position": {
     "x": 940,
-    "y": 224,
-    "z": 15000,
-    "height": 250,
+    "y": 248,
+    "z": 24000,
+    "height": 236,
     "width": 324,
-    "tabOrder": 15000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -43,11 +43,12 @@
                       "Entity": "Indicators"
                     }
                   },
-                  "Property": "Employees"
+                  "Property": "Scored employees"
                 }
               },
-              "queryRef": "Indicators.Employees",
-              "nativeQueryRef": "Employees"
+              "queryRef": "Indicators.Scored employees",
+              "nativeQueryRef": "Scored employees",
+              "displayName": "Employees"
             }
           ]
         }
@@ -213,6 +214,13 @@
                   }
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -233,7 +241,7 @@
             }
           },
           "selector": {
-            "metadata": "Indicators.Employees"
+            "metadata": "Indicators.Scored employees"
           }
         }
       ]

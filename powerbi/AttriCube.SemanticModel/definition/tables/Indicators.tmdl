@@ -31,6 +31,12 @@ table Indicators
 		displayFolder: 2. Live model (API)
 		lineageTag: 6dece00a-714c-5d97-b4db-4eb4f5433501
 
+	/// Employees scored by the API in the current selection.
+	measure 'Scored employees' = COUNTROWS(LiveScores) + 0
+		formatString: #,0
+		displayFolder: 2. Live model (API)
+		lineageTag: fb6f6a85-ecb5-56cb-a9c7-dcc729008eea
+
 	/// Employees whose probability reaches the decision threshold of the API (0.5).
 	measure 'Flagged employees' = CALCULATE(COUNTROWS(LiveScores), LiveScores[Flag] = 1) + 0
 		formatString: #,0

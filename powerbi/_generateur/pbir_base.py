@@ -159,10 +159,10 @@ class Page:
             "visualType": "shape",
             "objects": {
                 "general": [{"properties": {"shape": lit("rectangle")}}],
-                "fill": [{"properties": {"fillColor": couleur(couleur_f), "transparency": lit(opacite)}}],
+                "fill": [{"properties": {"show": lit(False)}}, {"properties": {"show": lit(False)}, "selector": {"id": "default"}}],
                 "line": [{"properties": {"show": lit(False)}}],
                 "rotation": [{"properties": {"angle": lit(0)}}],
-            }}, vco={"background": [{"properties": {"show": lit(False)}}],
+            }}, vco={"background": [{"properties": {"show": lit(True), "color": couleur(couleur_f), "transparency": lit(opacite)}}],
                      "border": [{"properties": {"show": lit(False)}}],
                      "dropShadow": [{"properties": {"show": lit(False)}}]})
 
@@ -188,7 +188,7 @@ class Page:
             labels["fontFamily"] = lit("Segoe UI")
         objets = {"labels": [{"properties": labels}],
                   "categoryLabels": [{"properties": {"show": lit(False)}}]}
-        vco = conteneur(titre, fond, ombre=True)
+        vco = conteneur(titre, fond, ombre=False)
         if couleur_fond_mesure:
             vco["background"] = [{"properties": {"show": lit(True), "color": couleur_mesure(couleur_fond_mesure),
                                                  "transparency": lit(0)}}]

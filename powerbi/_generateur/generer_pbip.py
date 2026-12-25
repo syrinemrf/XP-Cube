@@ -140,6 +140,7 @@ MESURES = [
     ("2. Live model (API)", "Expected leavers (API)", "SUM(LiveScores[Probability])", "#,0.0",
      "Sum of the probabilities returned by the deployed API: the predictive measure E of the cube."),
     ("2. Live model (API)", "Average risk (API)", "AVERAGE(LiveScores[Probability])", "0.0%", "Mean probability returned by the API."),
+    ("2. Live model (API)", "Scored employees", "COUNTROWS(LiveScores) + 0", "#,0", "Employees scored by the API in the current selection."),
     ("2. Live model (API)", "Flagged employees", "CALCULATE(COUNTROWS(LiveScores), LiveScores[Flag] = 1) + 0", "#,0",
      "Employees whose probability reaches the decision threshold of the API (0.5)."),
     ("2. Live model (API)", "Leavers caught", "SUMX(FILTER(LiveScores, LiveScores[Flag] = 1), RELATED(Employees[Left])) + 0", "#,0",
@@ -252,7 +253,31 @@ def filtre_in(table, colonne, valeurs):
                 "Values": [[{"Literal": {"Value": "'" + v + "'"}}] for v in valeurs]}}}]}}
 
 
+NAV = [("overview", "Overview"), ("live", "Live scoring"), ("served", "Served model"), ("cube", "Cube audit"), ("mlops", "MLOps")]
+SANS = {"background": [{"properties": {"show": lit(False)}}], "border": [{"properties": {"show": lit(False)}}],
+        "dropShadow": [{"properties": {"show": lit(False)}}], "title": [{"properties": {"show": lit(False)}}]}
+
+
 class P(Page):
+    def onglets(self):
+        """Barre d'onglets : un cadre de texte par page (plein pour la page active) et, par-dessus, un bouton invisible qui porte le lien."""
+        for i, (cle, lib) in enumerate(NAV):
+            actif = cle == self.nom
+            x = 16 + i * 251
+            self.ajouter("nav_" + cle, x, 72, 244, 32, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
+                {"textRuns": [{"value": lib, "textStyle": {"fontSize": "10pt", "fontWeight": "bold", "color": "#FFFFFF" if actif else NAVY}}],
+                 "horizontalTextAlignment": "center"}]}}]}},
+                vco={"background": [{"properties": {"show": lit(True), "color": couleur(TEAL if actif else "#FFFFFF"), "transparency": lit(0)}}],
+                     "border": [{"properties": {"show": lit(True), "color": couleur(TEAL if actif else "#C9D3E0"), "radius": lit(6)}}],
+                     "dropShadow": [{"properties": {"show": lit(False)}}], "title": [{"properties": {"show": lit(False)}}]})
+        for i, (cle, lib) in enumerate(NAV):
+            if cle != self.nom:
+                vco = dict(SANS)
+                vco["visualLink"] = [{"properties": {"show": lit(True), "type": lit("PageNavigation"), "navigationSection": lit(ident("page", cle))}}]
+                self.ajouter("go_" + cle, 16 + i * 251, 72, 244, 32, {"visualType": "actionButton", "objects": {
+                    "icon": [{"properties": {"show": lit(False)}}], "outline": [{"properties": {"show": lit(False)}}],
+                    "fill": [{"properties": {"show": lit(False)}}], "text": [{"properties": {"show": lit(False)}}]}}, vco=vco)
+
     def __init__(self, nom, titre, sous_titre):
         self.nom, self.id, self.titre, self.visuels = nom, ident("page", nom), titre, []
         self.texte(titre, 224, 4, 700, 34, taille=12, gras=True, couleur_t="#FFFFFF")      # titre mobile (sous le bandeau en version bureau)
@@ -268,12 +293,13 @@ class P(Page):
         self.texte(titre, 224, 0, 780, 40, taille=17, gras=True, couleur_t="#FFFFFF")
         self.texte(sous_titre, 224, 35, 800, 28, taille=10, couleur_t="#C9D6EA")
         self.texte("MLOps  ×  XP-Cube", 1040, 15, 224, 34, taille=11, gras=True, couleur_t="#A9DDD3")
+        self.onglets()
 
     def kpi(self, cle, mesure, titre, x, y, w=236, h=92, col=NAVY, taille=26, **kw):
         return self.carte(cle, mesure, titre, x, y, w, h, taille=taille, couleur_v=col, **kw)
 
-    def etat(self, y=76):
-        self.carte("etat", "[Status line]", None, 16, y, 1248, 34, taille=10, couleur_v="#FFFFFF", couleur_fond_mesure="[Colour status line]", retour=True)
+    def etat(self, y=110):
+        self.carte("etat", "[Status line]", None, 16, y, 1248, 30, taille=10, couleur_v="#FFFFFF", couleur_fond_mesure="[Colour status line]", retour=True)
 
     def note(self, cle, x, y, w, h, titre, lignes):
         self.ajouter(cle, x, y, w, h, {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [
@@ -286,7 +312,7 @@ class P(Page):
             obj["categoryAxis"][0]["properties"]["maxMarginFactor"] = lit(45)
         montrer = (len(valeurs) > 1 or bool(serie)) if legende is None else legende
         obj["legend"] = [{"properties": {"show": lit(montrer), "position": lit("Top"), "fontSize": lit(9), "labelColor": couleur(GRIS_DOUX)}}]
-        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(9), "color": couleur("#3A4658")}}]
+        obj["labels"] = [{"properties": {"show": lit(etiquettes), "fontSize": lit(9), "color": couleur("#3A4658"), "labelDisplayUnits": lit(1)}}]
         if points:
             obj["dataPoint"] = points
         return self.graphique(cle, type_v, x, y, w, h, titre, categorie, valeurs, serie=serie, tri=tri, sous_titre=sous_titre, objets=obj, noms=noms)
@@ -317,7 +343,13 @@ def mobile(p, lignes):
     poser("hdr", 0, 0, M_W, 84, 0)
     poser("logo", 8, 6, 140, 38, 1000)
     poser("m_title", 8, 46, 304, 32, 2000)
-    y, z = 92, 3000
+    for i, (cle, lib) in enumerate(NAV):
+        r, c = divmod(i, 2)
+        w = 304 if i == len(NAV) - 1 else 148
+        poser("nav_" + cle, 8 + c * 156, 92 + r * 36, w, 30, 2100 + i * 10)
+        if cle != p.nom:
+            poser("go_" + cle, 8 + c * 156, 92 + r * 36, w, 30, 2500 + i * 10)
+    y, z = 204, 3000
     for ligne in lignes:
         n = len(ligne)
         w = (M_W - 2 * M_MARGE - (n - 1) * M_GAP) // n
@@ -333,23 +365,24 @@ def mobile(p, lignes):
 def page_overview():
     p = P("overview", "Overview", "One model, served by an API and audited cell by cell in a cube · 1,470 employees (IBM HR sample)")
     p.etat()
-    y = 120
-    p.kpi("k_emp", "[Employees]", "Employees", 16, y)
-    p.kpi("k_obs", "[Observed leavers]", "Observed leavers", 268, y)
-    p.kpi("k_exp", "[Expected leavers (API)]", "Expected leavers (live API)", 520, y, col=BLUE)
-    p.kpi("k_flag", "[Flagged employees]", "Flagged at risk (≥ 50%)", 772, y, col=VIOLET)
-    p.kpi("k_z", "[z (API)]", "Calibration gap z", 1024, y, w=240, couleur_texte_mesure="[Colour status (API)]")
+    y = 148
+    p.kpi("k_emp", "[Employees]", "Employees", 16, y, h=88)
+    p.kpi("k_obs", "[Observed leavers]", "Observed leavers", 268, y, h=88)
+    p.kpi("k_exp", "[Expected leavers (API)]", "Expected leavers (live API)", 520, y, h=88, col=BLUE)
+    p.kpi("k_flag", "[Flagged employees]", "Flagged at risk (≥ 50%)", 772, y, h=88, col=VIOLET)
+    p.kpi("k_z", "[z (API)]", "Calibration gap z", 1024, y, w=240, h=88, couleur_texte_mesure="[Colour status (API)]")
     deux = couleurs_series(("[Observed leavers]", NAVY), ("[Expected leavers (API)]", TEAL))
-    p.barres("dept", "clusteredColumnChart", 16, 224, 400, 484, "Observed and expected leavers by department", "Employees.Department",
+    p.barres("dept", "clusteredColumnChart", 16, 248, 400, 460, "Observed and expected leavers by department", "Employees.Department",
              ["[Observed leavers]", "[Expected leavers (API)]"], sous_titre="Expected = sum of the probabilities returned by the API",
              noms={"[Observed leavers]": "Observed", "[Expected leavers (API)]": "Expected (API)", "Employees.Department": "Department"}, points=deux)
-    p.barres("role", "clusteredBarChart", 428, 224, 500, 484, "Observed and expected leavers by job role", "Employees.JobRole",
+    p.barres("role", "clusteredBarChart", 428, 248, 500, 460, "Observed and expected leavers by job role", "Employees.JobRole",
              ["[Observed leavers]", "[Expected leavers (API)]"], sous_titre="Where the two bars differ, the model is off",
              tri=("[Observed leavers]", "Descending"),
              noms={"[Observed leavers]": "Observed", "[Expected leavers (API)]": "Expected (API)", "Employees.JobRole": "Job role"}, points=deux)
-    p.barres("bands", "clusteredColumnChart", 940, 224, 324, 250, "Employees by risk level", "LiveScores.RiskBand", ["[Employees]"],
-             sous_titre="Probability returned by the API", noms={"LiveScores.RiskBand": "Risk"}, points=couleurs_series(("[Employees]", BLUE)), legende=False)
-    p.note("how", 940, 486, 324, 222, "How to read this dashboard", [
+    p.barres("bands", "clusteredColumnChart", 940, 248, 324, 236, "Employees by risk level", "LiveScores.RiskBand", ["[Scored employees]"],
+             sous_titre="Probability returned by the API", noms={"LiveScores.RiskBand": "Risk", "[Scored employees]": "Employees"},
+             points=couleurs_series(("[Scored employees]", BLUE)), legende=False)
+    p.note("how", 940, 496, 324, 212, "How to read this dashboard", [
         "1. MLOps: a logistic regression (v9) is trained, tested and served by a public API.",
         "2. On every refresh, Power BI sends the 1,470 profiles to the API and stores the probabilities.",
         "3. XP-Cube: the sum of the probabilities becomes a cube measure, compared with the observed departures in every cell."])
@@ -363,120 +396,126 @@ def page_overview():
 def page_live():
     p = P("live", "Live scoring", "Probabilities returned by the deployed API (POST /predict) for the current selection")
     p.etat()
-    y = 120
-    p.segment("s_dept", "Employees.Department", "Department", 16, y, 196, 60)
-    p.segment("s_role", "Employees.JobRole", "Job role", 220, y, 196, 60)
-    p.segment("s_ot", "Employees.OverTime", "Overtime", 424, y, 150, 60)
-    p.kpi("k_avg", "[Average risk (API)]", "Average risk", 586, y, 128, 60, taille=18, col=BLUE)
-    p.kpi("k_flag", "[Flagged employees]", "Flagged", 722, y, 128, 60, taille=18, col=VIOLET)
-    p.kpi("k_caught", "[Leavers caught]", "Leavers caught", 858, y, 128, 60, taille=18)
-    p.kpi("k_prec", "[Precision]", "Precision", 994, y, 128, 60, taille=18)
-    p.kpi("k_rec", "[Recall]", "Recall", 1130, y, 134, 60, taille=18)
-    p.tableau("top", 16, 192, 640, 516, "Employees ranked by risk",
-              ["Employees.EmployeeNumber", "Employees.Department", "Employees.JobRole", "Employees.OverTime", "LiveScores.Probability", "Employees.Attrition"],
+    y = 148
+    p.segment("s_dept", "Employees.Department", "Department", 16, y, 196, 74)
+    p.segment("s_role", "Employees.JobRole", "Job role", 220, y, 196, 74)
+    p.segment("s_ot", "Employees.OverTime", "Overtime", 424, y, 150, 74)
+    p.kpi("k_avg", "[Average risk (API)]", "Average risk", 586, y, 128, 74, taille=18, col=BLUE)
+    p.kpi("k_flag", "[Flagged employees]", "Flagged", 722, y, 128, 74, taille=18, col=VIOLET)
+    p.kpi("k_caught", "[Leavers caught]", "Leavers caught", 858, y, 128, 74, taille=18)
+    p.kpi("k_prec", "[Precision]", "Precision", 994, y, 128, 74, taille=18)
+    p.kpi("k_rec", "[Recall]", "Recall", 1130, y, 134, 74, taille=18)
+    p.tableau("top", 16, 234, 452, 474, "Employees ranked by risk",
+              ["Employees.EmployeeNumber", "Employees.JobRole", "Employees.OverTime", "LiveScores.Probability", "Employees.Attrition"],
               noms={"Employees.EmployeeNumber": "Employee", "Employees.JobRole": "Job role", "Employees.OverTime": "Overtime",
                     "LiveScores.Probability": "Risk (API)", "Employees.Attrition": "Left"},
               tri=("LiveScores.Probability", "Descending"),
               formats=[{"properties": {"fontColor": couleur_mesure("[Colour risk]")}, "selector": {"metadata": "LiveScores.Probability"}}],
-              sous_titre="Fictitious employees (IBM sample data): never use for a real HR decision")
-    p.barres("avg_role", "clusteredBarChart", 668, 192, 596, 252, "Average risk by job role", "Employees.JobRole", ["[Average risk (API)]"],
-             tri=("[Average risk (API)]", "Descending"), noms={"Employees.JobRole": "Job role", "[Average risk (API)]": "Average risk"},
+              sous_titre="Fictitious employees (IBM sample): never use for a real HR decision")
+    p.barres("avg_role", "clusteredBarChart", 480, 234, 386, 474, "Average risk by job role", "Employees.JobRole", ["[Average risk (API)]"],
+             tri=("[Average risk (API)]", "Descending"), sous_titre="Mean probability returned by the API",
+             noms={"Employees.JobRole": "Job role", "[Average risk (API)]": "Average risk"},
              points=couleurs_series(("[Average risk (API)]", BLUE)), legende=False)
-    p.barres("shap", "clusteredBarChart", 668, 456, 596, 252, "What drives the model: top 10 features (SHAP)", "Shap.Feature", ["[SHAP importance]"],
-             tri=("[SHAP importance]", "Descending"), sous_titre="Mean absolute SHAP value of each input (log-odds), all employees",
-             noms={"Shap.Feature": "Feature", "[SHAP importance]": "Importance"}, points=couleurs_series(("[SHAP importance]", TEAL)), legende=False,
-             etiquettes=False)
-    mobile(p, [[("etat", 76)], [("s_dept", 60)], [("s_role", 60)], [("s_ot", 60)],
+    p.barres("shap", "clusteredBarChart", 878, 234, 386, 474, "Top 10 drivers of the model (SHAP)", "Shap.Feature", ["[SHAP importance]"],
+             tri=("[SHAP importance]", "Descending"), sous_titre="Mean absolute SHAP value (log-odds)",
+             noms={"Shap.Feature": "Feature", "[SHAP importance]": "Importance"}, points=couleurs_series(("[SHAP importance]", TEAL)), legende=False)
+    mobile(p, [[("etat", 76)], [("s_dept", 74)], [("s_role", 74)], [("s_ot", 74)],
                [("k_avg", 66, "Average risk", 20), ("k_flag", 66, "Flagged", 20)], [("k_caught", 66, "Leavers caught", 20), ("k_prec", 66, "Precision", 20)],
-               [("k_rec", 66, "Recall", 20)], [("avg_role", 340)], [("top", 420)], [("shap", 340, "What drives the model (SHAP)")]])
+               [("k_rec", 66, "Recall", 20)], [("avg_role", 340)], [("top", 420)], [("shap", 360)]])
     return p
 
 
 def page_served():
     p = P("served", "The served model inside the cube", "Do the summed probabilities of the API add up? Observed against expected in every cell")
     p.etat()
-    y = 120
+    y = 148
     p.kpi("k_o", "[Observed leavers]", "O · observed", 16, y, 196, 84)
     p.kpi("k_e", "[Expected leavers (API)]", "E · expected (API)", 220, y, 196, 84, col=BLUE)
     p.kpi("k_gap", "[Gap (observed - expected)]", "O − E", 424, y, 196, 84)
     p.kpi("k_ratio", "[Observed / expected]", "O / E (1.00 = calibrated)", 628, y, 196, 84)
     p.kpi("k_z", "[z (API)]", "z = (O − E) / √V", 832, y, 196, 84, couleur_texte_mesure="[Colour status (API)]")
-    p.segment("s_set", "Employees.MLOpsSet", "Data set of the model", 1036, y, 228, 84, liste=True)
+    p.segment("s_set", "Employees.MLOpsSet", "Data set of the model", 1036, y, 228, 84)
     cols = ["[Employees]", "[Observed leavers]", "[Expected leavers (API)]", "[Gap (observed - expected)]", "[z (API)]", "[Cell status (API)]"]
     noms = {"[Employees]": "N", "[Observed leavers]": "O", "[Expected leavers (API)]": "E", "[Gap (observed - expected)]": "O − E", "[z (API)]": "z",
             "[Cell status (API)]": "Status", "Employees.Department": "Department", "Employees.JobRole": "Job role", "Employees.OverTime": "Overtime",
             "Employees.JobLevel": "Job level"}
-    p.tableau("mat", 16, 216, 700, 492, "Audit by job role", ["Employees.JobRole"] + cols, noms=noms, tri=("[z (API)]", "Descending"),
+    p.tableau("mat", 16, 244, 640, 362, "Audit by job role", ["Employees.JobRole"] + cols, noms=noms, tri=("[z (API)]", "Descending"),
               formats=[{"properties": {"fontColor": couleur_mesure("[Colour status (API)]")}, "selector": {"metadata": qref("[z (API)]")}},
                        {"properties": {"fontColor": couleur_mesure("[Colour status (API)]")}, "selector": {"metadata": qref("[Cell status (API)]")}}],
               sous_titre="Every level is exact: N, O, E and V are sums, so z needs no average of averages")
-    p.barres("z_dept", "clusteredBarChart", 728, 216, 536, 150, "Standardized gap z by department", "Employees.Department", ["[z (API)]"],
+    p.note("read", 16, 618, 640, 90, "How to read z", [
+        "A cell is red when |z| > 1.96: expected and observed leavers are too far apart for that group. "
+        "Grey cells have fewer than 30 employees or 5 expected leavers."])
+    p.barres("z_dept", "clusteredBarChart", 668, 244, 596, 150, "Standardized gap z by department", "Employees.Department", ["[z (API)]"],
              sous_titre="Red: outside the ±1.96 band · green: within · grey: too small to audit",
              noms={"Employees.Department": "Department", "[z (API)]": "z"}, points=couleur_par_mesure("[Colour status (API)]"), legende=False)
-    p.barres("z_ot", "clusteredColumnChart", 728, 378, 262, 330, "z by overtime", "Employees.OverTime", ["[z (API)]"],
+    p.barres("z_ot", "clusteredColumnChart", 668, 406, 292, 302, "z by overtime", "Employees.OverTime", ["[z (API)]"],
              noms={"Employees.OverTime": "Overtime", "[z (API)]": "z"}, points=couleur_par_mesure("[Colour status (API)]"), legende=False)
-    p.barres("z_lvl", "clusteredColumnChart", 1002, 378, 262, 330, "z by job level", "Employees.JobLevel", ["[z (API)]"],
+    p.barres("z_lvl", "clusteredColumnChart", 972, 406, 292, 302, "z by job level", "Employees.JobLevel", ["[z (API)]"],
              noms={"Employees.JobLevel": "Job level", "[z (API)]": "z"}, points=couleur_par_mesure("[Colour status (API)]"), legende=False)
     mobile(p, [[("etat", 76)], [("s_set", 84)], [("k_o", 70, "O · observed", 22), ("k_e", 70, "E · expected (API)", 22)],
-               [("k_gap", 70, "O − E", 22), ("k_ratio", 70, "O / E", 22)], [("k_z", 70, "z = (O − E) / √V", 22)],
+               [("k_gap", 70, "O − E", 22), ("k_ratio", 70, "O / E", 22)], [("k_z", 70, "z = (O − E) / √V", 22)], [("read", 170)],
                [("z_dept", 240, "z by department", None, "Red: outside ±1.96 · green: within")], [("z_ot", 230)], [("z_lvl", 230)], [("mat", 420)]])
     return p
 
 
 def page_cube():
     p = P("cube", "Cube audit and repair", "XP-Cube study: the additive measures N, O, E, V and what each recalibration policy leaves in the cells")
-    y = 78
-    p.segment("s_pol", "CubeScores.Policy", "Recalibration policy", 16, y, 300, 60, unique=True, defaut="LR-lin + Platt")
-    p.segment("s_fold", "CubeScores.Fold", "Test fold (audit fold by fold)", 324, y, 240, 60, unique=True, defaut="Fold 1")
+    y = 112
+    p.segment("s_pol", "CubeScores.Policy", "Recalibration policy", 16, y, 300, 74, unique=True, defaut="LR-lin + Platt")
+    p.segment("s_fold", "CubeScores.Fold", "Test fold (audit fold by fold)", 324, y, 240, 74, unique=True, defaut="Fold 1")
     for i, (m, t, c) in enumerate([("[N]", "N · individuals", NAVY), ("[O]", "O · observed", NAVY), ("[E]", "E · expected", BLUE), ("[V]", "V · variance", BLUE)]):
-        p.kpi(f"k{i}", m, t, 576 + i * 138, y, 130, 60, taille=18, col=c)
-    p.kpi("k_z", "[z]", "z (selection)", 1128, y, 136, 60, taille=18, couleur_texte_mesure="[Colour status]")
+        p.kpi(f"k{i}", m, t, 576 + i * 138, y, 130, 74, taille=18, col=c)
+    p.kpi("k_z", "[z]", "z (selection)", 1128, y, 136, 74, taille=18, couleur_texte_mesure="[Colour status]")
     noms = {"[Cell status]": "Status", "Employees.JobRole": "Job role", "[O - E]": "O − E", "Policies.Policy": "Policy", "[Dispersion by policy]": "Dispersion"}
-    p.tableau("mat", 16, 150, 640, 558, "Cells of the cube: job roles", ["Employees.JobRole", "[N]", "[O]", "[E]", "[O - E]", "[z]", "[Cell status]"],
+    p.tableau("mat", 16, 198, 520, 362, "Cells of the cube: job roles", ["Employees.JobRole", "[N]", "[O]", "[E]", "[O - E]", "[z]", "[Cell status]"],
               noms=noms, tri=("[z]", "Descending"),
               formats=[{"properties": {"fontColor": couleur_mesure("[Colour status]")}, "selector": {"metadata": qref("[z]")}},
                        {"properties": {"fontColor": couleur_mesure("[Colour status]")}, "selector": {"metadata": qref("[Cell status]")}}],
-              sous_titre="Out-of-fold scores of the study, one test fold at a time (pooled folds would hide the errors)")
-    p.barres("phi", "clusteredBarChart", 668, 150, 596, 290, "Dispersion of the job-role cells, by policy", "Policies.Policy", ["[Dispersion by policy]"],
-             sous_titre="Mean of z² over auditable job roles: about 1 when the cells are calibrated", noms=noms,
+              sous_titre="Out-of-fold scores of the study, one test fold at a time")
+    p.note("read", 16, 572, 520, 136, "How to read this page", [
+        "Choose a recalibration policy and a test fold.",
+        "A policy repairs the cube when its dispersion comes close to 1 and no job role stays red (|z| > 1.96).",
+        "Folds are audited one at a time: pooled folds would hide the errors."])
+    p.barres("phi", "clusteredBarChart", 548, 198, 350, 510, "Dispersion by policy", "Policies.Policy", ["[Dispersion by policy]"],
+             sous_titre="Mean of z² over job roles (1 = calibrated)", noms=noms,
              points=couleurs_series(("[Dispersion by policy]", VIOLET)), legende=False)
-    p.barres("z_role", "clusteredBarChart", 668, 452, 596, 256, "Standardized gap z by job role, selected policy", "Employees.JobRole", ["[z]"],
-             tri=("[z]", "Descending"), sous_titre="Red: outside the ±1.96 band · green: within · grey: too small",
+    p.barres("z_role", "clusteredBarChart", 910, 198, 354, 510, "z by job role, selected policy", "Employees.JobRole", ["[z]"],
+             tri=("[z]", "Descending"), sous_titre="Red: outside ±1.96 · green: within · grey: too small",
              noms=noms, points=couleur_par_mesure("[Colour status]"), legende=False)
-    mobile(p, [[("s_pol", 60)], [("s_fold", 60, "Test fold")], [("k0", 66, "N", 20), ("k1", 66, "O · observed", 20)],
-               [("k2", 66, "E · expected", 20), ("k3", 66, "V · variance", 20)], [("k_z", 66, "z of the selection", 20)],
-               [("phi", 320, "Dispersion by policy", None, "Mean of z² over job roles (1 = calibrated)")], [("z_role", 340, "z by job role", None, "Red: outside ±1.96 · green: within")], [("mat", 420)]])
+    mobile(p, [[("s_pol", 74)], [("s_fold", 74, "Test fold")], [("k0", 66, "N", 20), ("k1", 66, "O · observed", 20)],
+               [("k2", 66, "E · expected", 20), ("k3", 66, "V · variance", 20)], [("k_z", 66, "z of the selection", 20)], [("read", 230)],
+               [("phi", 320)], [("z_role", 340, "z by job role", None, "Red: outside ±1.96 · green: within")], [("mat", 420)]])
     return p
 
 
 def page_mlops():
     p = P("mlops", "MLOps: the model in production", "Quality of the served model, online A/B test against the previous model, and input drift")
     p.etat()
-    y = 120
+    y = 148
     p.kpi("k_auc", "[ROC AUC (v9)]", "Test ROC AUC · v9", 16, y, 200, 84)
     p.kpi("k_brier", "[Brier score (v9)]", "Brier score · v9", 224, y, 200, 84)
     p.kpi("k_c9", "[Business cost (v9)]", "Cost · v9 (served)", 432, y, 200, 84, col=BLUE)
     p.kpi("k_c7", "[Business cost (v7)]", "Cost · v7 (previous)", 640, y, 200, 84, col=VIOLET)
     p.kpi("k_psi", "[Features above PSI 0.25]", "Features in drift", 848, y, 200, 84, col=TEAL)
     p.kpi("k_model", "[Model served]", "Model served now", 1056, y, 208, 84, col=TEAL)
-    p.barres("errors", "clusteredColumnChart", 16, 216, 410, 240, "Errors on the 294 test profiles", "ModelMetrics.Metric", ["[Metric value]"],
+    p.barres("errors", "clusteredColumnChart", 16, 244, 422, 226, "Errors on the 294 test profiles", "ModelMetrics.Metric", ["[Metric value]"],
              serie="ModelMetrics.Model", sous_titre="v9 misses more leavers, v7 raises more false alarms: same total cost",
              noms={"ModelMetrics.Metric": "Metric", "ModelMetrics.Model": "Model", "[Metric value]": "Profiles"})
     p.visuels[-1]["filterConfig"] = {"filters": [filtre_in("ModelMetrics", "Metric", ["Missed leavers", "False alarms", "Business cost"])]}
-    p.tableau("ab", 16, 468, 410, 240, "Online A/B test: cost difference v7 − v9",
-              ["AbTest.Design", "AbTest.Sample", "[Cost difference]", "[CI low]", "[CI high]"],
-              noms={"AbTest.Design": "Design", "AbTest.Sample": "Sample", "[Cost difference]": "Difference", "[CI low]": "95% low", "[CI high]": "95% high"},
-              sous_titre="Both intervals contain zero: no detectable difference")
-    p.barres("drift", "clusteredBarChart", 438, 216, 420, 492, "Input drift: the 12 most shifted features", "Drift.Feature", ["[PSI]"],
-             tri=("[PSI]", "Descending"), sous_titre="Test set against training set · alert above 0.25",
-             noms={"Drift.Feature": "Feature"}, points=couleurs_series(("[PSI]", TEAL)), legende=False, etiquettes=False)
-    p.barres("arms", "clusteredColumnChart", 870, 216, 394, 240, "Mean cost per profile in each arm", "AbArms.Arm", ["[Mean cost per profile]"],
+    p.barres("arms", "clusteredColumnChart", 450, 244, 422, 226, "Mean cost per profile in each arm", "AbArms.Arm", ["[Mean cost per profile]"],
              sous_titre="147 employees per arm, routed 50/50", noms={"AbArms.Arm": "Arm", "[Mean cost per profile]": "Mean cost"},
              points=couleurs_series(("[Mean cost per profile]", BLUE)), legende=False)
-    p.note("ops", 870, 468, 394, 240, "Measured in the pipeline", [
-        "11 min 52 s from an injected drift to the alert.", "17 min 59 s from the drift to a new model in production, with no manual step.",
-        "219 automated tests on every change; ONNX inference about 50 times faster.",
-        "Deployment by GitOps (Argo CD): a rollback is a commit."])
+    p.tableau("ab", 16, 482, 560, 226, "Online A/B test: cost difference v7 − v9",
+              ["AbTest.Design", "AbTest.Sample", "[Cost difference]", "[CI low]", "[CI high]"],
+              noms={"AbTest.Design": "Design", "AbTest.Sample": "Employees", "[Cost difference]": "Difference", "[CI low]": "95% low", "[CI high]": "95% high"},
+              sous_titre="Both intervals contain zero: no detectable difference")
+    p.note("ops", 588, 482, 284, 226, "Measured in the pipeline", [
+        "11 min 52 s from a drift to the alert.", "17 min 59 s from the drift to a new model in production.",
+        "219 automated tests on every change.", "ONNX inference about 50 times faster.", "GitOps (Argo CD): a rollback is a commit."])
+    p.barres("drift", "clusteredBarChart", 884, 244, 380, 464, "Input drift: 12 most shifted features", "Drift.Feature", ["[PSI]"],
+             tri=("[PSI]", "Descending"), sous_titre="PSI, test set against training set · alert above 0.25",
+             noms={"Drift.Feature": "Feature"}, points=couleurs_series(("[PSI]", TEAL)), legende=False)
     mobile(p, [[("etat", 76)], [("k_auc", 70, "Test ROC AUC", 22), ("k_brier", 70, "Brier score", 22)],
                [("k_c9", 70, "Cost · v9 (served)", 22), ("k_c7", 70, "Cost · v7 (previous)", 22)],
                [("k_psi", 70, "Features in drift", 22), ("k_model", 70, "Model served", 22)],

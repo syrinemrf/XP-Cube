@@ -3,11 +3,11 @@
   "name": "6d43b3c98c5b7055ea90",
   "position": {
     "x": 1036,
-    "y": 120,
-    "z": 13000,
+    "y": 148,
+    "z": 22000,
     "height": 84,
     "width": 228,
-    "tabOrder": 13000
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "slicer",
@@ -41,7 +41,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "119ec2de41c1d609f61b",
   "position": {
     "x": 16,
-    "y": 192,
-    "z": 16000,
-    "height": 516,
-    "width": 640,
-    "tabOrder": 16000
+    "y": 234,
+    "z": 25000,
+    "height": 474,
+    "width": 452,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "tableEx",
@@ -29,20 +29,6 @@
               "queryRef": "Employees.EmployeeNumber",
               "nativeQueryRef": "EmployeeNumber",
               "displayName": "Employee"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Employees"
-                    }
-                  },
-                  "Property": "Department"
-                }
-              },
-              "queryRef": "Employees.Department",
-              "nativeQueryRef": "Department"
             },
             {
               "field": {
@@ -333,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fictitious employees (IBM sample data): never use for a real HR decision'"
+                  "Value": "'Fictitious employees (IBM sample): never use for a real HR decision'"
                 }
               }
             },

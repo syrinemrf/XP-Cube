@@ -3,11 +3,11 @@
   "name": "07493162c001c03d0ae4",
   "position": {
     "x": 428,
-    "y": 224,
-    "z": 14000,
-    "height": 484,
+    "y": 248,
+    "z": 23000,
+    "height": 460,
     "width": 500,
-    "tabOrder": 14000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -252,6 +252,13 @@
                       "Value": "'#3A4658'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

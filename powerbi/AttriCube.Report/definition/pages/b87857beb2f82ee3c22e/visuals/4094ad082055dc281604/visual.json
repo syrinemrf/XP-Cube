@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "4094ad082055dc281604",
   "position": {
-    "x": 870,
-    "y": 468,
-    "z": 18000,
-    "height": 240,
-    "width": 394,
-    "tabOrder": 18000
+    "x": 588,
+    "y": 482,
+    "z": 26000,
+    "height": 226,
+    "width": 284,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "11 min 52 s from an injected drift to the alert.",
+                    "value": "11 min 52 s from a drift to the alert.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1F2933"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "17 min 59 s from the drift to a new model in production, with no manual step.",
+                    "value": "17 min 59 s from the drift to a new model in production.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1F2933"
@@ -41,7 +41,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "219 automated tests on every change; ONNX inference about 50 times faster.",
+                    "value": "219 automated tests on every change.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1F2933"
@@ -52,7 +52,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Deployment by GitOps (Argo CD): a rollback is a commit.",
+                    "value": "ONNX inference about 50 times faster.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "GitOps (Argo CD): a rollback is a commit.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1F2933"

@@ -75,8 +75,8 @@ rows = [("v9 (served)", "ROC AUC", m9["roc_auc"]), ("v9 (served)", "Brier score"
         ("v7 (previous)", "Missed leavers", b["fn"]), ("v7 (previous)", "False alarms", b["fp"]), ("v7 (previous)", "Business cost", b["cost"])]
 pd.DataFrame(rows, columns=["Model", "Metric", "Value"]).to_csv(OUT / "mlops_model_metrics.csv", index=False)
 pd.DataFrame([
-    ("Randomized A/B test", "147 + 147 employees", ab["diff"], ab["ci"][0], ab["ci"][1], 1),
-    ("Paired replay", "294 employees, both models", pair["diff"], pair["ci"][0], pair["ci"][1], 2),
+    ("Randomized A/B test", "147 + 147", ab["diff"], ab["ci"][0], ab["ci"][1], 1),
+    ("Paired replay", "294, both models", pair["diff"], pair["ci"][0], pair["ci"][1], 2),
 ], columns=["Design", "Sample", "CostDifference", "CiLow", "CiHigh", "Order"]).to_csv(OUT / "mlops_ab_test.csv", index=False)
 pd.DataFrame([("A: v9 (served)", ab["n"]["A"], ab["cost"]["A"]), ("B: v7 (previous)", ab["n"]["B"], ab["cost"]["B"])],
              columns=["Arm", "Employees", "MeanCost"]).to_csv(OUT / "mlops_ab_arms.csv", index=False)

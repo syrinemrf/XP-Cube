@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "afd4f500d6dd868a9b51",
   "position": {
-    "x": 668,
-    "y": 456,
-    "z": 18000,
-    "height": 252,
-    "width": 596,
-    "tabOrder": 18000
+    "x": 878,
+    "y": 234,
+    "z": 27000,
+    "height": 474,
+    "width": 386,
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -218,7 +218,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -237,6 +237,13 @@
                       "Value": "'#3A4658'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -278,7 +285,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What drives the model: top 10 features (SHAP)'"
+                  "Value": "'Top 10 drivers of the model (SHAP)'"
                 }
               }
             },
@@ -330,7 +337,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean absolute SHAP value of each input (log-odds), all employees'"
+                  "Value": "'Mean absolute SHAP value (log-odds)'"
                 }
               }
             },

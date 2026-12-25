@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "1893c7233544c5826d30",
   "position": {
-    "x": 668,
-    "y": 150,
-    "z": 15000,
-    "height": 290,
-    "width": 596,
-    "tabOrder": 15000
+    "x": 548,
+    "y": 198,
+    "z": 25000,
+    "height": 510,
+    "width": 350,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -221,6 +221,13 @@
                   }
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -260,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dispersion of the job-role cells, by policy'"
+                  "Value": "'Dispersion by policy'"
                 }
               }
             },
@@ -312,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean of z² over auditable job roles: about 1 when the cells are calibrated'"
+                  "Value": "'Mean of z² over job roles (1 = calibrated)'"
                 }
               }
             },

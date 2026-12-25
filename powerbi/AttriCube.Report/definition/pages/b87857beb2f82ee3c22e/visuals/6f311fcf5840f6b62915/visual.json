@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "6f311fcf5840f6b62915",
   "position": {
-    "x": 438,
-    "y": 216,
-    "z": 16000,
-    "height": 492,
-    "width": 420,
-    "tabOrder": 16000
+    "x": 884,
+    "y": 244,
+    "z": 27000,
+    "height": 464,
+    "width": 380,
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -217,7 +217,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -236,6 +236,13 @@
                       "Value": "'#3A4658'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -277,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Input drift: the 12 most shifted features'"
+                  "Value": "'Input drift: 12 most shifted features'"
                 }
               }
             },
@@ -329,7 +336,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Test set against training set · alert above 0.25'"
+                  "Value": "'PSI, test set against training set · alert above 0.25'"
                 }
               }
             },

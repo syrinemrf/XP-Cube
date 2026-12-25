@@ -3,11 +3,11 @@
   "name": "8c675ed783a37c1abaab",
   "position": {
     "x": 16,
-    "y": 150,
-    "z": 14000,
-    "height": 558,
-    "width": 640,
-    "tabOrder": 14000
+    "y": 198,
+    "z": 23000,
+    "height": 362,
+    "width": 520,
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "tableEx",
@@ -368,7 +368,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Out-of-fold scores of the study, one test fold at a time (pooled folds would hide the errors)'"
+                  "Value": "'Out-of-fold scores of the study, one test fold at a time'"
                 }
               }
             },

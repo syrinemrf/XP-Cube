@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "b66cc670d6f7af1bea97",
   "position": {
-    "x": 728,
-    "y": 216,
-    "z": 15000,
+    "x": 668,
+    "y": 244,
+    "z": 25000,
     "height": 150,
-    "width": 536,
-    "tabOrder": 15000
+    "width": 596,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -219,6 +219,13 @@
                       "Value": "'#3A4658'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

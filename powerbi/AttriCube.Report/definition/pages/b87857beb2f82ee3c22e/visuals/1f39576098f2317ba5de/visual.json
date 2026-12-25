@@ -3,11 +3,11 @@
   "name": "1f39576098f2317ba5de",
   "position": {
     "x": 16,
-    "y": 468,
-    "z": 15000,
-    "height": 240,
-    "width": 410,
-    "tabOrder": 15000
+    "y": 482,
+    "z": 25000,
+    "height": 226,
+    "width": 560,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,7 +43,7 @@
               },
               "queryRef": "AbTest.Sample",
               "nativeQueryRef": "Sample",
-              "displayName": "Sample"
+              "displayName": "Employees"
             },
             {
               "field": {

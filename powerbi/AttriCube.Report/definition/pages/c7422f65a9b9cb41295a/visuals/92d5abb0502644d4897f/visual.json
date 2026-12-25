@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "92d5abb0502644d4897f",
   "position": {
-    "x": 668,
-    "y": 452,
-    "z": 16000,
-    "height": 256,
-    "width": 596,
-    "tabOrder": 16000
+    "x": 910,
+    "y": 198,
+    "z": 26000,
+    "height": 510,
+    "width": 354,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -238,6 +238,13 @@
                   }
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -288,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Standardized gap z by job role, selected policy'"
+                  "Value": "'z by job role, selected policy'"
                 }
               }
             },
@@ -340,7 +347,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Red: outside the ±1.96 band · green: within · grey: too small'"
+                  "Value": "'Red: outside ±1.96 · green: within · grey: too small'"
                 }
               }
             },
