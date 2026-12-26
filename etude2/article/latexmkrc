@@ -1,0 +1,6 @@
+# The article uses fontspec (STIX Two, Fira Sans): it needs XeLaTeX.
+# This file makes latexmk and Overleaf use XeLaTeX whatever the selected compiler.
+$pdf_mode = 5;
+$pdflatex = 'xelatex -synctex=1 -interaction=nonstopmode %O %S';
+$xelatex  = 'xelatex -synctex=1 -interaction=nonstopmode -no-pdf %O %S';
+$postscript_mode = $dvi_mode = 0;
