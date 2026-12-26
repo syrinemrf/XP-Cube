@@ -262,7 +262,7 @@ class Page:
         return self.ajouter(cle, x, y, w, h, visual, vco=conteneur(titre, sous_titre=sous_titre))
 
     def tableau(self, cle, x, y, w, h, titre, colonnes, noms=None, tri=None, formats=None, sous_titre=None,
-                type_v="tableEx", lignes=None, colonnes_mat=None):
+                type_v="tableEx", lignes=None, colonnes_mat=None, total=True):
         noms = noms or {}
         if type_v == "pivotTable":
             qs = {"Rows": {"projections": [projection(r, noms.get(r), active=True) for r in lignes]},
@@ -280,7 +280,7 @@ class Page:
                   "columnHeaders": [{"properties": {"fontSize": lit(10), "bold": lit(True),
                                                     "fontColor": couleur(TEXTE), "backColor": couleur("#EEF2F7"),
                                                     "outline": lit("None")}}],
-                  "total": [{"properties": {"show": lit(False)}}]}
+                  "total": [{"properties": {"totals": lit(total)}}]}
         if formats:
             objets["values"] = formats
         if type_v == "pivotTable":

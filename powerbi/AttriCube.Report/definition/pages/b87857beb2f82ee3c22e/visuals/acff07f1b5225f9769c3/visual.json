@@ -318,7 +318,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'v9 misses more leavers, v7 raises more false alarms: same total cost'"
+                  "Value": "'v9 misses more leavers, v7 raises more false alarms: similar cost'"
                 }
               }
             },

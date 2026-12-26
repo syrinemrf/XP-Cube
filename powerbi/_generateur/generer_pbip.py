@@ -500,7 +500,7 @@ def page_mlops():
     p.kpi("k_psi", "[Features above PSI 0.25]", "Features in drift", 848, y, 200, 84, col=TEAL)
     p.kpi("k_model", "[Model served]", "Model served now", 1056, y, 208, 84, col=TEAL)
     p.barres("errors", "clusteredColumnChart", 16, 244, 422, 226, "Errors on the 294 test profiles", "ModelMetrics.Metric", ["[Metric value]"],
-             serie="ModelMetrics.Model", sous_titre="v9 misses more leavers, v7 raises more false alarms: same total cost",
+             serie="ModelMetrics.Model", sous_titre="v9 misses more leavers, v7 raises more false alarms: similar cost",
              noms={"ModelMetrics.Metric": "Metric", "ModelMetrics.Model": "Model", "[Metric value]": "Profiles"})
     p.visuels[-1]["filterConfig"] = {"filters": [filtre_in("ModelMetrics", "Metric", ["Missed leavers", "False alarms", "Business cost"])]}
     p.barres("arms", "clusteredColumnChart", 450, 244, 422, 226, "Mean cost per profile in each arm", "AbArms.Arm", ["[Mean cost per profile]"],
@@ -509,7 +509,7 @@ def page_mlops():
     p.tableau("ab", 16, 482, 560, 226, "Online A/B test: cost difference v7 − v9",
               ["AbTest.Design", "AbTest.Sample", "[Cost difference]", "[CI low]", "[CI high]"],
               noms={"AbTest.Design": "Design", "AbTest.Sample": "Employees", "[Cost difference]": "Difference", "[CI low]": "95% low", "[CI high]": "95% high"},
-              sous_titre="Both intervals contain zero: no detectable difference")
+              sous_titre="Both intervals contain zero: no detectable difference", total=False)
     p.note("ops", 588, 482, 284, 226, "Measured in the pipeline", [
         "11 min 52 s from a drift to the alert.", "17 min 59 s from the drift to a new model in production.",
         "219 automated tests on every change.", "ONNX inference about 50 times faster.", "GitOps (Argo CD): a rollback is a commit."])
