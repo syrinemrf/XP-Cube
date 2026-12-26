@@ -1,0 +1,235 @@
+scale,rows,op,label,family,engine,phase,n,median,q1,q3,p95
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,chaud,300,6.9376,6.1655,7.6612,10.5654
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,froid,10,10.1161,8.6948,12.2641,14.7579
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,chaud,300,7.9586,6.6552,8.7521,11.1647
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,froid,10,21.7067,19.4318,29.7532,38.6971
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,chaud,300,4.4919,3.8645,4.9383,7.2445
+1,1470,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,froid,10,22.3870,18.9374,24.9729,37.5439
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,MDX,chaud,300,5.2487,4.7045,5.7148,8.1542
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,MDX,froid,10,7.5017,7.2326,7.9894,13.3422
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,SQL,chaud,300,8.4060,7.2066,9.3779,12.3818
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,SQL,froid,10,25.9053,23.2197,29.1432,44.2803
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,chaud,300,4.7004,4.0404,5.2776,6.7661
+1,1470,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,froid,10,27.0613,26.4827,32.7829,38.3933
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,chaud,300,7.2105,6.3563,7.9022,10.9479
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,froid,10,9.8739,9.3396,10.4146,13.7543
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,chaud,300,9.9678,8.2545,10.7849,12.5549
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,froid,10,27.5449,26.7881,28.1311,35.0752
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,chaud,300,5.4588,4.6681,6.0577,8.4268
+1,1470,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,froid,10,29.4462,28.3115,31.6658,36.5892
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,chaud,300,4.2601,3.8783,4.6586,6.0807
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,froid,10,6.3723,6.0844,6.7252,7.7021
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,chaud,300,5.8359,4.9286,6.4709,7.8834
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,froid,10,24.2276,22.1979,25.9819,30.5614
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,chaud,300,5.0591,4.2948,5.6383,7.0384
+1,1470,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,froid,10,32.7103,30.2585,36.2751,56.5493
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,MDX,chaud,300,7.3317,6.4040,8.0601,10.3541
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,MDX,froid,10,9.6345,8.1478,10.9965,14.0405
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,SQL,chaud,300,6.5495,5.4183,7.2980,8.8330
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,SQL,froid,10,19.0701,18.3259,20.0681,37.0800
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,chaud,300,4.6479,3.8567,5.2060,6.4109
+1,1470,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,froid,10,21.5061,20.7871,26.0466,31.9984
+1,1470,drill_poste,Drill-down to job role,Drill-down,MDX,chaud,300,5.4010,4.7682,5.9796,8.2166
+1,1470,drill_poste,Drill-down to job role,Drill-down,MDX,froid,10,7.8712,7.7469,9.4808,15.9438
+1,1470,drill_poste,Drill-down to job role,Drill-down,SQL,chaud,300,7.8211,6.6093,8.7719,10.9142
+1,1470,drill_poste,Drill-down to job role,Drill-down,SQL,froid,10,20.2439,19.3294,22.5333,37.9622
+1,1470,drill_poste,Drill-down to job role,Drill-down,SQL-CS,chaud,300,4.3840,3.7027,4.9215,6.9688
+1,1470,drill_poste,Drill-down to job role,Drill-down,SQL-CS,froid,10,21.8903,20.1664,26.0267,46.5326
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,chaud,300,5.7555,5.1699,6.2743,8.6475
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,froid,10,9.3890,8.8883,11.0203,19.1298
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,chaud,300,8.3512,6.9840,9.1517,10.4554
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,froid,10,24.2300,22.6821,29.4005,36.4394
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,chaud,300,5.2497,4.3845,5.7226,6.9116
+1,1470,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,froid,10,32.1236,25.8428,37.7228,59.9545
+1,1470,rollup_departement,Roll-up to department,Roll-up,MDX,chaud,300,5.0448,4.5164,5.6806,8.6618
+1,1470,rollup_departement,Roll-up to department,Roll-up,MDX,froid,10,7.2119,6.8972,7.8950,12.5179
+1,1470,rollup_departement,Roll-up to department,Roll-up,SQL,chaud,300,6.8482,5.4333,7.6615,9.7134
+1,1470,rollup_departement,Roll-up to department,Roll-up,SQL,froid,10,18.8303,17.5574,19.7174,22.3059
+1,1470,rollup_departement,Roll-up to department,Roll-up,SQL-CS,chaud,300,4.3215,3.6108,4.8972,5.9704
+1,1470,rollup_departement,Roll-up to department,Roll-up,SQL-CS,froid,10,20.4818,18.5699,24.1258,36.7963
+1,1470,rollup_total,Roll-up to the total,Roll-up,MDX,chaud,300,4.6601,4.1593,5.2698,7.7788
+1,1470,rollup_total,Roll-up to the total,Roll-up,MDX,froid,10,7.4967,6.8815,9.8322,17.5099
+1,1470,rollup_total,Roll-up to the total,Roll-up,SQL,chaud,300,3.2489,2.6778,3.7830,4.9361
+1,1470,rollup_total,Roll-up to the total,Roll-up,SQL,froid,10,11.9061,10.6075,13.5063,16.3025
+1,1470,rollup_total,Roll-up to the total,Roll-up,SQL-CS,chaud,300,3.8766,3.2207,4.3034,5.9779
+1,1470,rollup_total,Roll-up to the total,Roll-up,SQL-CS,froid,10,15.3128,14.1313,19.2713,23.7697
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,chaud,300,4.8973,4.3341,5.3961,7.4192
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,froid,10,7.4886,6.9209,8.6227,10.1343
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,chaud,300,6.8163,5.4202,7.5947,9.0891
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,froid,10,18.6205,18.1321,23.4335,28.2525
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,chaud,300,4.2746,3.6786,4.7746,6.4275
+1,1470,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,froid,10,23.0998,20.0469,25.3680,28.8552
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,chaud,300,5.5705,4.9425,6.1501,8.7790
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,froid,10,8.0823,6.9028,9.1248,12.0887
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,chaud,300,5.4736,4.6330,6.0836,7.3878
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,froid,10,17.6632,16.5920,18.7962,31.3040
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,chaud,300,3.8931,3.2771,4.3071,5.7588
+1,1470,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,froid,10,19.2148,17.4269,21.3925,36.4919
+1,1470,slice_test,Slice on the test set,Slice,MDX,chaud,300,5.0867,4.5697,5.6909,7.7079
+1,1470,slice_test,Slice on the test set,Slice,MDX,froid,10,7.4704,6.9184,8.4784,14.6081
+1,1470,slice_test,Slice on the test set,Slice,SQL,chaud,300,4.1406,3.5170,4.6883,5.8605
+1,1470,slice_test,Slice on the test set,Slice,SQL,froid,10,14.9279,14.0077,16.1582,23.7996
+1,1470,slice_test,Slice on the test set,Slice,SQL-CS,chaud,300,3.9401,3.2755,4.4265,5.5828
+1,1470,slice_test,Slice on the test set,Slice,SQL-CS,froid,10,19.4261,18.2536,21.9955,25.5743
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,chaud,300,5.7858,5.1569,6.3945,8.3049
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,froid,10,7.9272,7.4921,11.0212,16.5762
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,chaud,300,8.1747,6.7639,8.8700,11.3216
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,froid,10,22.2524,18.4577,26.5556,59.4679
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,chaud,300,4.8396,4.1620,5.4603,7.4016
+1,1470,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,froid,10,23.3470,19.7393,30.8033,55.2746
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,chaud,300,7.0715,6.3945,7.8447,11.0423
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,froid,10,8.7693,8.1552,9.1465,12.3713
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,chaud,300,16.8137,13.6316,18.4479,21.7712
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,froid,10,30.8942,30.4347,31.6249,34.1702
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,chaud,300,7.9600,7.1676,8.6003,11.1950
+10,14700,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,froid,10,22.1668,21.6906,22.4876,24.2189
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,MDX,chaud,300,5.3470,4.8963,5.9348,9.1458
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,MDX,froid,10,6.9099,6.5266,7.3389,8.9429
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,SQL,chaud,300,31.3567,27.2243,33.7126,38.1946
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,SQL,froid,10,51.6055,50.6738,54.3054,59.8652
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,chaud,300,9.1272,8.1458,9.7825,13.0248
+10,14700,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,froid,10,26.2974,24.7880,27.1179,32.3751
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,chaud,300,7.2925,6.6079,8.0573,11.5073
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,froid,10,8.2072,7.9682,8.5130,8.8529
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,chaud,300,38.6944,33.4012,41.3928,46.6215
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,froid,10,66.7259,62.2266,67.5293,68.1047
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,chaud,300,10.0427,8.7652,10.7211,12.8594
+10,14700,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,froid,10,29.4418,28.9021,31.2904,33.7885
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,chaud,300,4.3548,4.0149,4.7488,5.9471
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,froid,10,6.1504,5.7448,6.7982,6.9989
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,chaud,300,17.9164,15.2340,19.1450,22.0691
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,froid,10,34.6057,33.4923,36.9316,44.0034
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,chaud,300,8.0260,7.0566,8.7012,10.8963
+10,14700,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,froid,10,29.3159,27.6485,30.8459,33.9882
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,MDX,chaud,300,7.3832,6.7534,8.3829,11.1922
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,MDX,froid,10,9.3640,8.4982,10.9141,13.6689
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,SQL,chaud,300,17.4691,14.6854,18.7796,22.0936
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,SQL,froid,10,32.6492,29.5923,33.9350,35.0040
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,chaud,300,8.2915,7.2194,9.0123,11.5921
+10,14700,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,froid,10,22.2109,21.8337,23.3890,26.2629
+10,14700,drill_poste,Drill-down to job role,Drill-down,MDX,chaud,300,5.4891,5.0606,6.2042,9.1450
+10,14700,drill_poste,Drill-down to job role,Drill-down,MDX,froid,10,6.8181,6.6832,7.0738,7.4692
+10,14700,drill_poste,Drill-down to job role,Drill-down,SQL,chaud,300,16.6613,14.0826,18.3107,20.7669
+10,14700,drill_poste,Drill-down to job role,Drill-down,SQL,froid,10,30.3955,28.6465,32.0335,33.8247
+10,14700,drill_poste,Drill-down to job role,Drill-down,SQL-CS,chaud,300,7.8361,6.9976,8.6040,10.5427
+10,14700,drill_poste,Drill-down to job role,Drill-down,SQL-CS,froid,10,21.2413,20.2514,22.0130,22.5760
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,chaud,300,5.6697,5.2745,6.4494,8.7599
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,froid,10,6.5746,6.3360,6.8431,7.2401
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,chaud,300,33.4005,29.6908,36.5234,40.4475
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,froid,10,50.9106,49.4338,58.3284,60.3589
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,chaud,300,11.0541,9.7046,11.7932,14.0365
+10,14700,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,froid,10,29.6134,29.0890,30.4398,31.5946
+10,14700,rollup_departement,Roll-up to department,Roll-up,MDX,chaud,300,4.9934,4.6057,5.6002,8.7730
+10,14700,rollup_departement,Roll-up to department,Roll-up,MDX,froid,10,6.8126,6.5690,7.0486,10.9487
+10,14700,rollup_departement,Roll-up to department,Roll-up,SQL,chaud,300,16.9744,14.1517,18.1138,20.8349
+10,14700,rollup_departement,Roll-up to department,Roll-up,SQL,froid,10,29.5368,28.1622,31.9855,34.6436
+10,14700,rollup_departement,Roll-up to department,Roll-up,SQL-CS,chaud,300,7.6922,6.8110,8.4620,10.4834
+10,14700,rollup_departement,Roll-up to department,Roll-up,SQL-CS,froid,10,19.9128,19.8135,20.2039,22.4612
+10,14700,rollup_total,Roll-up to the total,Roll-up,MDX,chaud,300,4.7835,4.3372,5.3163,8.1875
+10,14700,rollup_total,Roll-up to the total,Roll-up,MDX,froid,10,6.1537,6.0007,6.3937,9.3137
+10,14700,rollup_total,Roll-up to the total,Roll-up,SQL,chaud,300,11.1566,9.4033,12.4219,14.2979
+10,14700,rollup_total,Roll-up to the total,Roll-up,SQL,froid,10,18.0746,17.2271,19.0850,20.4406
+10,14700,rollup_total,Roll-up to the total,Roll-up,SQL-CS,chaud,300,6.4173,5.6056,7.0891,9.1839
+10,14700,rollup_total,Roll-up to the total,Roll-up,SQL-CS,froid,10,16.7512,15.6207,17.3710,17.6700
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,chaud,300,5.0208,4.5946,5.5041,8.3735
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,froid,10,5.7383,5.5199,5.8513,6.3328
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,chaud,300,16.8315,14.2235,18.4068,20.8228
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,froid,10,30.0517,29.6303,31.7065,33.1631
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,chaud,300,8.0511,7.1135,8.7326,10.3358
+10,14700,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,froid,10,21.4192,20.5763,21.9940,22.6920
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,chaud,300,5.5556,5.1083,6.2028,9.3576
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,froid,10,8.1322,7.3573,8.3413,10.2142
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,chaud,300,15.4795,13.0682,16.7305,19.6762
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,froid,10,28.1465,26.9801,30.7769,32.1322
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,chaud,300,6.2163,5.5555,6.7719,9.5055
+10,14700,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,froid,10,19.0984,18.7914,20.2296,23.4663
+10,14700,slice_test,Slice on the test set,Slice,MDX,chaud,300,5.0799,4.6957,5.6357,8.1723
+10,14700,slice_test,Slice on the test set,Slice,MDX,froid,10,6.7412,6.3788,6.7786,7.0726
+10,14700,slice_test,Slice on the test set,Slice,SQL,chaud,300,13.6654,11.4548,14.9541,17.0145
+10,14700,slice_test,Slice on the test set,Slice,SQL,froid,10,25.9747,25.0899,27.1247,30.0239
+10,14700,slice_test,Slice on the test set,Slice,SQL-CS,chaud,300,6.2810,5.5427,6.8342,8.0810
+10,14700,slice_test,Slice on the test set,Slice,SQL-CS,froid,10,18.2022,17.5020,19.3680,19.9399
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,chaud,300,5.9353,5.4124,6.5197,9.2978
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,froid,10,7.1059,6.6625,7.3879,7.6456
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,chaud,300,17.0697,14.2705,18.3764,20.6202
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,froid,10,33.7670,31.4126,35.4474,36.3362
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,chaud,300,8.4139,7.2607,9.1814,11.3440
+10,14700,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,froid,10,21.9136,21.6637,23.5487,23.9081
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,chaud,300,6.9156,6.1224,7.6092,11.7270
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,MDX,froid,10,9.4159,8.7141,10.0201,14.7639
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,chaud,300,134.4878,112.6748,156.8893,170.5303
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL,froid,10,183.4880,173.0969,201.8601,375.5507
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,chaud,300,28.8078,25.3513,31.3365,39.7265
+100,147000,calc_taux_poste,Calculated rates and gap by job role,Calculation,SQL-CS,froid,10,59.2666,51.2309,157.9626,385.1180
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,MDX,chaud,300,5.1762,4.7181,5.5714,9.8999
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,MDX,froid,10,6.8612,6.6504,7.3464,10.0618
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,SQL,chaud,300,260.4774,220.5822,302.3650,323.5618
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,SQL,froid,10,331.4683,319.8165,370.4704,394.7320
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,chaud,300,31.7243,28.0718,35.0769,43.6103
+100,147000,cross_dept_jeu,Crossing department x data set,Crossing,SQL-CS,froid,10,64.6273,61.3603,98.8263,3317.3652
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,chaud,300,7.2068,6.5742,8.0023,12.1707
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,MDX,froid,10,11.9359,9.3055,15.2957,16.0986
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,chaud,300,331.2125,284.3433,372.1824,397.7328
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL,froid,10,419.9650,409.2739,434.3444,528.7955
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,chaud,300,34.9395,29.6354,37.2002,49.3691
+100,147000,cross_dept_niveau_heures,Crossing department x level x overtime,Crossing,SQL-CS,froid,10,71.2794,61.9226,126.2131,223.2777
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,chaud,300,4.2973,3.9087,4.5823,7.2256
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,MDX,froid,10,6.1905,5.7980,6.9390,8.2994
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,chaud,300,116.0653,95.9923,132.8622,148.0227
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL,froid,10,181.4816,178.3345,190.9948,217.6406
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,chaud,300,19.0529,16.4694,21.1369,28.5370
+100,147000,dice_dept_heures,"Dice: 2 departments, overtime, by level",Dice,SQL-CS,froid,10,48.4385,43.7056,68.0055,113.3247
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,MDX,chaud,300,7.0625,6.5411,7.8753,12.6583
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,MDX,froid,10,10.4253,8.8387,12.0454,15.9780
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,SQL,chaud,300,140.1886,112.0945,157.4883,170.5658
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,SQL,froid,10,173.4565,169.9797,186.1454,230.1945
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,chaud,300,31.7467,28.0553,35.0493,44.1683
+100,147000,drill_annees,Drill-down to tenure year,Drill-down,SQL-CS,froid,10,57.8489,56.7412,63.2256,133.8880
+100,147000,drill_poste,Drill-down to job role,Drill-down,MDX,chaud,300,5.2912,4.8007,5.8560,9.9716
+100,147000,drill_poste,Drill-down to job role,Drill-down,MDX,froid,10,7.3225,6.3046,10.0714,12.7959
+100,147000,drill_poste,Drill-down to job role,Drill-down,SQL,chaud,300,134.3743,112.3793,155.1792,167.1945
+100,147000,drill_poste,Drill-down to job role,Drill-down,SQL,froid,10,164.1858,158.6074,186.9074,270.9415
+100,147000,drill_poste,Drill-down to job role,Drill-down,SQL-CS,chaud,300,28.8938,25.2790,31.5683,42.6131
+100,147000,drill_poste,Drill-down to job role,Drill-down,SQL-CS,froid,10,51.1474,47.7527,54.2286,82.2625
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,chaud,300,5.6373,5.1348,6.4244,10.7550
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,MDX,froid,10,8.0168,7.8413,10.2177,12.4106
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,chaud,300,292.9172,244.3391,331.4023,353.9753
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL,froid,10,383.6259,363.2114,449.9063,520.3468
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,chaud,300,34.9965,31.1308,38.4972,48.6087
+100,147000,pivot_niveau_heures,"Pivot: level in rows, overtime in columns",Pivot,SQL-CS,froid,10,65.1016,57.8177,164.6667,304.1679
+100,147000,rollup_departement,Roll-up to department,Roll-up,MDX,chaud,300,4.8932,4.4711,5.3312,9.6313
+100,147000,rollup_departement,Roll-up to department,Roll-up,MDX,froid,10,6.4237,6.1074,6.6919,11.2725
+100,147000,rollup_departement,Roll-up to department,Roll-up,SQL,chaud,300,132.9467,108.4189,156.2751,165.0464
+100,147000,rollup_departement,Roll-up to department,Roll-up,SQL,froid,10,176.7081,155.6548,220.2647,276.4736
+100,147000,rollup_departement,Roll-up to department,Roll-up,SQL-CS,chaud,300,28.5508,25.1707,30.9515,38.1748
+100,147000,rollup_departement,Roll-up to department,Roll-up,SQL-CS,froid,10,50.6914,49.3572,78.9284,108.4470
+100,147000,rollup_total,Roll-up to the total,Roll-up,MDX,chaud,300,4.5662,4.2294,4.9342,8.1501
+100,147000,rollup_total,Roll-up to the total,Roll-up,MDX,froid,10,6.6405,5.9850,6.8967,9.1850
+100,147000,rollup_total,Roll-up to the total,Roll-up,SQL,chaud,300,95.9502,79.1925,111.1030,119.7638
+100,147000,rollup_total,Roll-up to the total,Roll-up,SQL,froid,10,134.6882,127.8779,173.9127,212.1555
+100,147000,rollup_total,Roll-up to the total,Roll-up,SQL-CS,chaud,300,28.4383,25.5010,31.6450,39.5348
+100,147000,rollup_total,Roll-up to the total,Roll-up,SQL-CS,froid,10,43.2794,41.4079,74.6385,111.9341
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,chaud,300,4.8487,4.4435,5.2612,9.4164
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,MDX,froid,10,6.6354,6.0670,7.1734,7.3603
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,chaud,300,136.3670,112.4355,157.2800,166.8692
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,SQL,froid,10,182.6278,173.7553,187.7255,206.2801
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,chaud,300,31.2975,27.4884,34.3395,40.6889
+100,147000,rollup_tranche,Roll-up to tenure band,Roll-up,SQL-CS,froid,10,53.1471,47.2142,55.7809,125.1061
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,chaud,300,5.4009,4.9168,5.9087,9.9689
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,MDX,froid,10,7.6244,7.4568,7.7708,9.4023
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,chaud,300,135.7258,112.7224,156.3847,166.5818
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL,froid,10,174.0094,164.6107,186.1026,224.1710
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,chaud,300,18.8787,16.5417,20.6646,26.4867
+100,147000,slice_sales_poste,"Slice on Sales, by job role",Slice,SQL-CS,froid,10,40.1225,38.0463,41.7940,125.0125
+100,147000,slice_test,Slice on the test set,Slice,MDX,chaud,300,4.9673,4.5201,5.4124,9.7813
+100,147000,slice_test,Slice on the test set,Slice,MDX,froid,10,6.8528,6.3886,7.9474,10.7764
+100,147000,slice_test,Slice on the test set,Slice,SQL,chaud,300,133.4980,110.2944,155.3521,167.0300
+100,147000,slice_test,Slice on the test set,Slice,SQL,froid,10,177.1791,165.7262,195.2471,256.1929
+100,147000,slice_test,Slice on the test set,Slice,SQL-CS,chaud,300,16.4819,14.4314,18.1092,23.2359
+100,147000,slice_test,Slice on the test set,Slice,SQL-CS,froid,10,38.2759,32.7211,58.1081,217.8642
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,chaud,300,5.6731,5.2160,6.2542,10.5050
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,MDX,froid,10,7.3102,7.0573,7.9695,10.4836
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,chaud,300,137.7326,114.5702,157.3189,168.3891
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL,froid,10,185.4902,172.5750,197.6519,338.4998
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,chaud,300,29.0571,25.5045,31.9918,40.0629
+100,147000,top5_poste_ecart,Top 5 job roles by O - E,Ranking,SQL-CS,froid,10,56.1376,52.5323,104.8826,389.8604

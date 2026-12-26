@@ -4,6 +4,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \input{gen/nums}
+\input{gen/olap_nums}
 
 \title{Do Summed Probabilities Add Up? Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}
 \xpkind{Supplementary Material}
@@ -129,6 +130,32 @@ Roll-up to total & 2.45 [2.09--2.60] & 3.46 [3.25--3.66] \\
 Roll-up to department & 4.37 [4.23--5.22] & 3.82 [3.79--3.87] \\
 Drill-down to job role & 5.64 [5.08--6.92] & 3.97 [3.88--4.20] \\
 Dice department $\times$ set & 5.79 [5.34--6.82] & 3.93 [3.84--4.20] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{SQL versus MDX on the \nOlapOps{} OLAP operations, warm runs: median [Q1--Q3] in ms of \nOlapWarm{} runs per query\nOlapWarmNote, in blocks with a random order of the queries. SQL: row store; SQL-CS: with columnstore index; MDX: MOLAP cube.}\label{tab:olapfull}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Operation & SQL & SQL-CS & MDX \\
+\midrule
+\csname @@input\endcsname gen/tab_olap_full.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{SQL versus MDX on the \nOlapOps{} OLAP operations, cold runs: median [Q1--Q3] in ms of \nOlapCold{} runs per query, each after emptying the caches (\texttt{ClearCache} for SSAS; \texttt{CHECKPOINT}, \texttt{DBCC DROPCLEANBUFFERS} and \texttt{DBCC FREEPROCCACHE} for SQL Server). The file cache of the operating system is not emptied.}\label{tab:olapcold}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Operation & SQL & SQL-CS & MDX \\
+\midrule
+\csname @@input\endcsname gen/tab_olap_cold.tex
 \bottomrule
 \end{tabular}
 \end{table}

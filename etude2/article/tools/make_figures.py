@@ -180,5 +180,32 @@ def fig_scale():
     save(fig, "scale")
 
 
-for f in (fig_dispersion, fig_oof, fig_funnel, fig_bars, fig_roc, fig_scale):
+def fig_olap():
+    """Warm response time against the fact-table size: line = median over the operations, band = their range."""
+    r = [x for x in rows("olap_bench.csv") if x["phase"] == "chaud"]
+    fig, ax = plt.subplots(figsize=(COL, 2.35))
+    names = {"SQL": "SQL, row store", "SQL-CS": "SQL, columnstore index", "MDX": "MDX on the cube"}
+    for eng, col, mk in (("SQL", BLUE, "o"), ("SQL-CS", VIOLET, "s"), ("MDX", TEAL, "D")):
+        xs = sorted({int(x["rows"]) for x in r})
+        per = [[float(x["median"]) for x in r if x["engine"] == eng and int(x["rows"]) == n] for n in xs]
+        med = [sorted(v)[len(v) // 2] for v in per]
+        ax.fill_between(xs, [min(v) for v in per], [max(v) for v in per], color=col, alpha=0.16, lw=0)
+        ax.plot(xs, med, color=col, lw=1.6, marker=mk, ms=4.5, mec="white", mew=0.6, label=names[eng])
+        ax.annotate(f"{med[-1]:.0f} ms" if med[-1] >= 10 else f"{med[-1]:.1f} ms", (xs[-1], med[-1]), xytext=(6, 0),
+                    textcoords="offset points", va="center", fontsize=7.5, color=col)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1000, xs[-1] * 4.5)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(["1.47 million" if n >= 1e6 else f"{n:,}" for n in xs])
+    ax.minorticks_off()
+    ax.set_yticks([1, 10, 100, 1000])
+    ax.set_yticklabels(["1", "10", "100", "1,000"])
+    ax.set_xlabel("Fact rows")
+    ax.set_ylabel("Response time (ms)")
+    ax.legend(loc="upper left", handlelength=1.6)
+    save(fig, "olap")
+
+
+for f in (fig_dispersion, fig_oof, fig_funnel, fig_bars, fig_roc, fig_scale, fig_olap):
     f()

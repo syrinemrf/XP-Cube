@@ -1,0 +1,276 @@
+%% Research poster, A0 landscape (1189 x 841 mm), layout of the ITBS poster template
+%% (three ruled columns, section bands, blue sub-headings, Times).
+%% Compile: tectonic poster.tex   (or pdflatex poster.tex)
+%% All numbers come from the article of the repository github.com/syrinemrf/XP-Cube
+%% (etude2/article/gen/, data/benchmark_olap/); olap_nums.tex is a copy of etude2/article/gen/olap_nums.tex.
+\documentclass{article}
+\usepackage[paperwidth=1189mm,paperheight=841mm,left=50mm,right=50mm,top=22mm,bottom=16mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+
+%% Colours: calm, cool palette (navy titles, soft grey-blue bands, teal accent; no red, no orange)
+\definecolor{tred}{HTML}{1F3A5F}   % main heading colour (name kept from the template)
+\definecolor{tblue}{HTML}{3B6FD4}
+\definecolor{tband}{HTML}{EAF0F7}
+\definecolor{tbox}{HTML}{E9F6F3}
+\definecolor{tacc}{HTML}{19A88F}
+\definecolor{tink}{HTML}{1F2933}
+\definecolor{tmute}{HTML}{5B6470}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\color{tink}
+
+\newcommand{\body}{\fontsize{24.8}{30.5}\selectfont}
+\newcommand{\sm}{\fontsize{21}{25.5}\selectfont}
+\newcommand{\figfont}{\fontsize{19}{22.5}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000}
+\setlist{nosep,leftmargin=1.05em,labelsep=0.4em,itemsep=0.18em,label={\textbullet}}
+
+\newcommand{\sect}[1]{\par\vspace{6mm}%
+  {\setlength{\fboxsep}{0pt}\colorbox{tacc}{\rule{0pt}{17mm}\hspace{3.2mm}}%
+  \setlength{\fboxsep}{2.6mm}\colorbox{tband}{\parbox[c][11.8mm][c]{\dimexpr\linewidth-8.4mm}{%
+  \fontsize{42.8}{46}\selectfont\bfseries\color{tred}#1}}}\par\vspace{4.5mm}}
+\newcommand{\sub}[1]{\par\vspace{3mm}{\fontsize{35.7}{40}\selectfont\bfseries\color{tblue}#1}\par\vspace{2mm}}
+\newcommand{\sectx}[2]{\par\vspace{6mm}%
+  {\setlength{\fboxsep}{2.6mm}\colorbox{tacc}{\parbox[c][11.8mm][c]{\dimexpr\linewidth-5.2mm}{%
+  \fontsize{42.8}{46}\selectfont\bfseries\color{white}#2\hfill{\fontsize{26}{30}\selectfont\mdseries #1}}}}\par\vspace{4.5mm}}
+\newcounter{fig}
+\newcommand{\figcap}[1]{\refstepcounter{fig}\par\vspace{2.5mm}{\centering\sm\color{tmute}\textbf{Figure~\thefig.} #1\par}\vspace{3mm}}
+\newcommand{\keybox}[1]{\par\vspace{3mm}{\setlength{\fboxsep}{4.5mm}\setlength{\fboxrule}{1.6pt}%
+  \fcolorbox{tacc}{tbox}{\parbox{\dimexpr\linewidth-9mm-3.2pt}{#1}}}\par\vspace{3mm}}
+\newcommand{\hl}[1]{{\bfseries\color{tred}#1}}
+% a key figure: big number, short label
+\newcommand{\stat}[3][tblue]{\begin{minipage}[t]{0.235\linewidth}\centering
+  {\setlength{\fboxsep}{3mm}\colorbox{tband}{\parbox[t][47mm][t]{\dimexpr\linewidth-6mm}{\centering
+  {\fontsize{60}{64}\selectfont\bfseries\color{#1}#2}\\[2.5mm]{\sm #3}}}}\end{minipage}}
+
+\newcommand{\kpi}[2]{{\setlength{\fboxsep}{3mm}\colorbox{tband}{\parbox{\dimexpr\linewidth-6mm}{{\fontsize{40}{44}\selectfont\bfseries\color{tblue}#1}\\[1mm]{\sm #2}}}}\par\vspace{3mm}}
+\newcommand{\colh}{668mm}
+\newcommand{\colw}{345mm}
+\newcommand{\colsep}{\hfill{\color{tband}\vrule width 2.5pt}\hfill}
+
+\input{olap_nums}
+\newcommand{\nOlapRowsMaxP}{\nOlapRowsMax}
+
+\begin{document}
+\body
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% HEADER
+\begin{minipage}[c]{74mm}
+\centering
+\begin{tikzpicture}[line join=round]
+  \fill[tblue] (0,0) -- (26mm,-13mm) -- (26mm,-45mm) -- (0,-32mm) -- cycle;
+  \fill[tred] (0,0) -- (-26mm,-13mm) -- (-26mm,-45mm) -- (0,-32mm) -- cycle;
+  \fill[tacc] (0,0) -- (26mm,-13mm) -- (0,-26mm) -- (-26mm,-13mm) -- cycle;
+  \begin{scope}[shift={(0,13mm)}]
+  \fill[tacc] (0,0) -- (26mm,-13mm) -- (0,-26mm) -- (-26mm,-13mm) -- cycle;
+  \end{scope}
+  \draw[white,line width=1.6mm] (0,-26mm) -- (0,-58mm) (0,-26mm) -- (26mm,-13mm) (0,-26mm) -- (-26mm,-13mm);
+  \fill[white] (0,-0.5mm) circle (0mm);
+\end{tikzpicture}
+\end{minipage}\hspace{8mm}%
+\begin{minipage}[c]{790mm}
+{\fontsize{61.7}{70}\selectfont\bfseries\color{tred}Do Summed Probabilities Add Up?}\\[2mm]
+{\fontsize{54}{62}\selectfont\itshape\color{tblue}Auditing and Repairing the Calibration of Predictive Measures along OLAP Hierarchies}\\[2mm]
+{\fontsize{44}{52}\selectfont A Fourth Additive Measure, a Cube-Aware Repair, and a Large SQL versus MDX Study}\\[3mm]
+{\fontsize{35.7}{42}\selectfont\textbf{Mohamed Aziz Kouch \& Syrine Maaref}\quad$\cdot$\quad Academic Supervisor: Dr.~Safa Fennia}\\[1mm]
+{\fontsize{35.7}{42}\selectfont ITBS, Information Technology Business School, Nabeul, Tunisia \;$\cdot$\; 2026-2027}
+\end{minipage}\hfill
+\begin{minipage}[c]{205mm}\raggedleft
+\includegraphics[width=205mm]{assets/itbs-logo.png}
+\end{minipage}
+
+\vspace{9mm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COLUMN 1
+\begin{minipage}[t][\colh][t]{\colw}
+\sect{Motivation and Problem Statement}
+A cube becomes \textbf{predictive} when the probability given by a classifier is stored as a fact and \textbf{summed}: each cell then shows an expected number of leavers. Nobody checks that these sums are right \textbf{in every cell}.
+
+\vspace{5mm}
+\stat{5}{data sets, from 1,190 to 48,790 individuals}\hfill
+\stat{0.007}{global calibration error of a model}\hfill
+\stat[tred]{6.4}{its error at cell level (1 = calibrated)}\hfill
+\stat[tred]{46 / 83}{cells still wrong after a global recalibration}
+
+\keybox{\hl{Problem statement.} Does the sum of the probabilities match the \textbf{observed count in every cell the cube can display}? If not, can the cube \textbf{detect it and repair it} without retraining the model?}
+
+\sect{Contributions}
+\begin{itemize}
+\item[\textbf{C1}] A \textbf{fourth additive measure} that makes the audit exact at every level.
+\item[\textbf{C2}] A \textbf{pitfall}: the usual way of loading scores hides the errors.
+\item[\textbf{C3}] A \textbf{cube-aware repair} (CMC), one correction per dimension member.
+\item[\textbf{C4}] A study with a \textbf{protocol fixed in advance}: 8 of 10 hypotheses confirmed.
+\item[\textbf{C5}] An \textbf{SSAS implementation} and a large \hl{SQL versus MDX} study.
+\end{itemize}
+
+\sect{Data and Protocol}
+\setlength{\tabcolsep}{3.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lrXl@{}}
+\toprule
+Data set & Individuals & Nature & Role\\
+\midrule
+IBM HR & 1,470 & fictitious HR data & discovery\\
+HR\_comma\_sep & 11,991 & simulated HR data & confirmation\\
+Saudi survey & 1,190 & real HR survey & exploration\\
+Credit & 29,965 & real, credit default & exploration\\
+Adult & 48,790 & real, US census & exploration\\
+\bottomrule
+\end{tabularx}
+
+\vspace{3mm}
+{\sm Hypotheses and tests were \textbf{written before the confirmatory runs}. Three algorithms, four semi-synthetic worlds where the true cell totals are known, 5-fold cross-validation repeated 10 times.}
+
+\sect{Method: Four Additive Measures}
+\begin{minipage}[c]{0.54\linewidth}
+\includegraphics[width=\linewidth]{figures/lattice.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\linewidth}\raggedright
+Each cell $c$ stores four \textbf{sums}:\\[2mm]
+$N$: head-count\\
+$O$: observed leavers\\
+$E=\sum \hat p$: expected leavers\\
+$V=\sum \hat p\,(1-\hat p)$\\[3mm]
+\hl{$z_c=\dfrac{O_c-E_c}{\sqrt{V_c}}$}\\[3mm]
+Sums roll up, so $z_c$ is \textbf{exact in every cell}.
+\end{minipage}
+\figcap{The four measures on a fragment of the IBM HR cube.}
+
+\sect{Architecture}
+\begin{center}
+\includegraphics[width=0.96\linewidth]{figures/archi.png}
+\end{center}
+\figcap{The model is trained outside the cube; its scores enter as a fact table.}
+\end{minipage}%
+\colsep
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COLUMN 2
+\begin{minipage}[t][\colh][t]{\colw}
+\sect{A Pitfall: Auditing Pooled Scores}
+\begin{minipage}[c]{0.6\linewidth}
+\includegraphics[width=\linewidth]{figures/oof.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\raggedright
+\begin{itemize}[itemsep=4mm]
+\item Cubes are usually filled with \textbf{cross-validated scores, pooled}. The errors of the folds then \textbf{cancel exactly}.
+\item On IBM HR the pooled audit reads \textbf{0.09}, the fold-by-fold audit \hl{1.11}.
+\end{itemize}
+\end{minipage}
+\figcap{Fold errors (blue) sum to zero when pooled (green). We audit fold by fold.}
+
+\sect{Result: Global Metrics Hide Cell Errors}
+\begin{minipage}[c]{0.6\linewidth}
+\includegraphics[width=\linewidth]{figures/dispersion.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\raggedright
+\begin{itemize}[itemsep=4mm]
+\item \textbf{Global recalibration} (Platt) leaves the cells wrong: up to \hl{22 times} the normal spread.
+\item \textbf{CMC} brings every data set \textbf{close to 1}, the level of a retrained model.
+\end{itemize}
+\end{minipage}
+\figcap{Cell-level error on five data sets (1 = calibrated, log scale).}
+
+\sect{The Cube View, Before and After the Repair}
+\begin{center}
+\includegraphics[width=0.95\linewidth]{figures/funnel2.pdf}
+\end{center}
+\figcap{Each point is a cell of the HR\_comma\_sep cube; outside the grey band, the cell is wrong.}
+
+\sect{The Repair: Cube Multicalibration (CMC)}
+\begin{minipage}[t]{0.24\linewidth}\kpi{$\div$ 5}{cell error on members}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{46 $\rightarrow$ 12}{flagged cells out of 83}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{8 of 10}{hypotheses confirmed}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{0}{model retraining}\end{minipage}
+
+{\sm CMC adds \textbf{one correction per dimension member} to the score, shrunk towards zero for small members. The model stays untouched and the cube stays additive.}
+
+
+\end{minipage}%
+\colsep
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% COLUMN 3
+\begin{minipage}[t][\colh][t]{\colw}
+\sect{SQL versus MDX on the OLAP Operations}
+The same \textbf{\nOlapOps{} operations} (roll-up, drill-down, slice, dice, crossing, pivot, ranking, calculated measure) are asked in SQL to the warehouse and in MDX to the cube.
+
+\vspace{2mm}
+\begin{minipage}[t]{0.24\linewidth}\kpi{3 engines}{2 in SQL, 1 in MDX}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{\nOlapScales{} sizes}{1,470 to \nOlapRowsMaxP{} rows}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{\nOlapRuns}{timed executions}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\kpi{\nOlapChecks{} / \nOlapChecks}{identical results}\end{minipage}
+
+\begin{minipage}[c]{0.55\linewidth}
+\includegraphics[width=\linewidth]{figures/olap.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\raggedright
+\begin{itemize}[itemsep=4mm]
+\item At \textbf{1,470 rows} the three engines answer in a few milliseconds.
+\item At \textbf{\nOlapRowsMaxP{} rows} MDX still takes \hl{\nOlapMdxDMed~ms}; SQL takes \nOlapSqlDMed~ms, and \nOlapCsDMed~ms with a columnstore index.
+\end{itemize}
+\end{minipage}
+\figcap{Response time by size (line: median of the \nOlapOps{} operations; band: their range).}
+
+\sub{Every operation at \nOlapRowsMaxP{} rows (median, ms)}
+\setlength{\tabcolsep}{3.5mm}%
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Operation & SQL & SQL + columnstore & MDX\\
+\midrule
+\input{tab_olap_poster_in}
+\end{tabularx}
+
+\sub{What each operation changes in the query}
+\setlength{\tabcolsep}{3.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lXX@{}}
+\toprule
+Operation & In SQL & In MDX\\
+\midrule
+Slice & a join and a \texttt{WHERE} & one member in \texttt{WHERE}\\
+Roll-up, drill-down & a join and a \texttt{GROUP BY} & the members of a level\\
+Dice & three joins, two filters & a tuple of members\\
+Pivot & one conditional sum per column & a second axis\\
+Calculation & the ratio rewritten in each query & a member defined once\\
+\bottomrule
+\end{tabularx}
+
+\sect{Inside SSAS}
+\begin{minipage}[t]{0.32\linewidth}\kpi{1,192}{cells checked against Python}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\kpi{$\leq 1.2\times10^{-7}$}{largest difference on $E$, $V$, $z$}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\kpi{4.0 s vs 6.1 s}{refresh vs full, 1.47 M rows}\end{minipage}
+
+\sect{Conclusion}
+\keybox{\textbf{Store four sums, not three.} With $V$ in the cube every cell is audited exactly, one correction per member repairs most errors without retraining, and MDX answers in constant time.}
+
+\vspace{2mm}
+\begin{minipage}[t]{0.56\linewidth}
+{\fontsize{30}{34}\selectfont\bfseries\color{tred}References}\par\vspace{2mm}
+{\fontsize{15.5}{18.5}\selectfont
+[1] B.-C. Chen, L. Chen, Y. Lin, R. Ramakrishnan, ``Prediction cubes,'' \emph{VLDB}, 2005.\\
+{}[2] \'U. H\'ebert-Johnson \emph{et al.}, ``Multicalibration: calibration for the (computationally-identifiable) masses,'' \emph{ICML}, 2018.\\
+{}[3] D. J. Spiegelhalter, ``Funnel plots for comparing institutional performance,'' \emph{Stat.\ Med.}\ 24(8), 2005.\\
+{}[4] Y. Benjamini, Y. Hochberg, ``Controlling the false discovery rate,'' \emph{J. R. Stat.\ Soc.\ B} 57(1), 1995.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}\centering
+\vspace{0mm}
+\qrcode[height=36mm]{https://github.com/syrinemrf/XP-Cube}\\[1.5mm]
+{\fontsize{17}{20}\selectfont\bfseries\color{tred}Code and data}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}\centering
+\vspace{0mm}
+\qrcode[height=36mm]{https://app.powerbi.com/view?r=eyJrIjoiOTYxYjAxZTctMmRiNC00YTA4LTk1ZDUtZWZkZDliMmZjM2Q2IiwidCI6ImE2MmVlN2M0LWVkMmQtNDk5MS1iNGI4LTMxMjBlODMzM2UxMSJ9}\\[1.5mm]
+{\fontsize{17}{20}\selectfont\bfseries\color{tred}Live dashboard}
+\end{minipage}
+\end{minipage}
+
+\vfill
+{\fontsize{15.5}{18}\selectfont\color{black!60} IBM HR and HR\_comma\_sep are fictitious or simulated data, for teaching use only. All numbers come from the article and the files of the public repository \texttt{github.com/syrinemrf/XP-Cube} (\texttt{etude2/}, \texttt{data/benchmark\_olap/}). SQL Server and SSAS Multidimensional on one laptop.\par}
+\end{document}
